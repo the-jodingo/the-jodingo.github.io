@@ -368,7 +368,7 @@
     ::-webkit-scrollbar-thumb { background: rgba(20, 20, 20, 0.24); }
     ::-webkit-scrollbar-thumb:hover { background: rgba(20, 20, 20, 0.45); }
 
-    /* ===== Delivery Stack ===== */
+    /* ===== Delivery Stack (added) ===== */
     .stack-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--line-strong); background: rgba(242,242,240,0.86); backdrop-filter: blur(6px); }
     .stack-tab { position: relative; padding: 12px 12px 11px; text-align: left; border-right: 1px solid var(--line); cursor: pointer; transition: background .2s ease, color .2s ease; }
     .stack-tab:last-child { border-right: 0; }
@@ -488,6 +488,98 @@
     .fact-row dd { min-width: 0; overflow-wrap: anywhere; }
     @media (max-width: 420px) { .fact-row { grid-template-columns: 96px 1fr; } }
     /* ===== end Delivery Stack ===== */
+
+    /* ===== Code viewer (VS Code-style, scroll-driven) ===== */
+    body.viewer-editor #webgl-stage, body.viewer-editor #webgl-fallback { display: none !important; }
+    body.viewer-3d #code-viewer { display: none; }
+    #code-viewer { position: fixed; inset: 0; z-index: 3; pointer-events: none; perspective: 1700px; perspective-origin: 50% 45%; overflow: hidden; }
+    .cv-win {
+      --cv-acc: #FF6A1A;
+      position: absolute; left: 0; top: 0; display: flex; flex-direction: column;
+      background: #1A1B26; color: #A9B1D6; border: 1px solid #2A2E42; border-radius: 10px; overflow: hidden;
+      font: 400 12px/18px 'JetBrains Mono', ui-monospace, monospace;
+      box-shadow: 0 50px 90px -40px rgba(10, 10, 20, .65), 0 18px 40px -22px rgba(10,10,20,.45), 0 0 0 1px rgba(255,255,255,.03) inset, 0 0 60px -20px color-mix(in srgb, var(--cv-acc) 55%, transparent);
+      transform-origin: 50% 50%; will-change: transform, opacity; backface-visibility: hidden;
+    }
+    .cv-title { height: 32px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #16161E; border-bottom: 1px solid #101014; font: 500 11px 'Inter', sans-serif; color: #787C99; }
+    .cv-dots { display: flex; gap: 7px; }
+    .cv-dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .cv-title .cv-tt { flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cv-title .cv-tt b { color: #C0CAF5; font-weight: 500; }
+    .cv-main { flex: 1; display: flex; min-height: 0; }
+    .cv-act { width: 44px; flex-shrink: 0; background: #16161E; border-right: 1px solid #101014; display: flex; flex-direction: column; align-items: center; padding-top: 6px; gap: 2px; }
+    .cv-act span { width: 44px; height: 40px; display: flex; align-items: center; justify-content: center; color: #4F5373; position: relative; }
+    .cv-act span.on { color: #C0CAF5; }
+    .cv-act span.on::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--cv-acc); }
+    .cv-act .cv-badge { position: absolute; right: 8px; bottom: 8px; min-width: 14px; height: 14px; border-radius: 7px; background: var(--cv-acc); color: #16161E; font: 700 8.5px/14px 'Inter', sans-serif; text-align: center; padding: 0 3px; }
+    .cv-act svg { width: 20px; height: 20px; }
+    .cv-side { width: 214px; flex-shrink: 0; background: #16161E; border-right: 1px solid #101014; font: 400 11.5px/22px 'Inter', sans-serif; color: #A9B1D6; overflow: hidden; }
+    .cv-side .cv-sh { padding: 0 14px; height: 32px; display: flex; align-items: center; font-size: 10.5px; letter-spacing: .06em; color: #787C99; }
+    .cv-side .cv-root { padding: 0 8px; font-weight: 700; font-size: 10.5px; letter-spacing: .04em; color: #C0CAF5; }
+    .cv-tree div { display: flex; align-items: center; gap: 6px; white-space: nowrap; padding-right: 8px; color: #7F85A8; transition: background .25s, color .25s; }
+    .cv-tree div.open { color: #A9B1D6; }
+    .cv-tree div.act { background: #222436; color: #E2E6FF; box-shadow: inset 1px 0 0 var(--cv-acc); }
+    .cv-tree .chev { width: 10px; color: #565F89; font-size: 9px; }
+    .cv-tree .fi { width: 12px; text-align: center; font: 700 10px 'JetBrains Mono', monospace; }
+    .cv-tree .gm { margin-left: auto; font: 600 10px 'Inter', sans-serif; color: #E0AF68; }
+    .cv-tree .gm.u { color: #73DACA; }
+    .cv-ed { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #1A1B26; }
+    .cv-tabs { height: 34px; flex-shrink: 0; display: flex; background: #16161E; overflow: hidden; }
+    .cv-tab { display: flex; align-items: center; gap: 7px; padding: 0 14px; border-right: 1px solid #101014; font: 400 11.5px 'Inter', sans-serif; color: #6B7099; white-space: nowrap; position: relative; animation: cvTab .3s ease both; }
+    .cv-tab.on { background: #1A1B26; color: #E2E6FF; }
+    .cv-tab.on::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--cv-acc); }
+    .cv-tab .x { color: #4F5373; font-size: 11px; margin-left: 4px; }
+    .cv-tab.on .x { color: #A9B1D6; }
+    .cv-tab .dot { width: 7px; height: 7px; border-radius: 50%; background: #C0CAF5; margin-left: 4px; }
+    @keyframes cvTab { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .cv-crumb { height: 24px; flex-shrink: 0; display: flex; align-items: center; gap: 5px; padding: 0 14px; font: 400 11px 'Inter', sans-serif; color: #6B7099; white-space: nowrap; overflow: hidden; border-bottom: 1px solid #16161E; }
+    .cv-crumb b { font-weight: 400; color: #A9B1D6; }
+    .cv-crumb .sep { color: #3B3F5C; }
+    .cv-body { flex: 1; display: flex; min-height: 0; position: relative; }
+    .cv-code { flex: 1; overflow: hidden; position: relative; min-width: 0; }
+    .cv-lines { position: absolute; left: 0; right: 0; top: 0; padding-top: 6px; will-change: transform; }
+    .cv-ln { display: flex; height: 18px; white-space: pre; }
+    .cv-ln.cur { background: #1F2335; box-shadow: inset 0 1px 0 #262A40, inset 0 -1px 0 #262A40; }
+    .cv-no { width: 46px; flex-shrink: 0; text-align: right; padding-right: 18px; color: #3B3F5C; user-select: none; }
+    .cv-ln.cur .cv-no { color: #C0CAF5; }
+    .cv-tx { flex: 1; overflow: hidden; text-overflow: clip; }
+    .ig { box-shadow: inset 1px 0 0 #262A40; }
+    .cv-ln.cur .ig:last-of-type { box-shadow: inset 1px 0 0 #3B4261; }
+    .cv-caret { display: inline-block; width: 2px; height: 15px; margin-left: 1px; vertical-align: -3px; background: #C0CAF5; animation: cvBlink 1.05s steps(1) infinite; }
+    @keyframes cvBlink { 50% { opacity: 0; } }
+    .t-key { color: #7AA2F7; } .t-pn { color: #89DDFF; } .t-str { color: #9ECE6A; } .t-num { color: #FF9E64; }
+    .t-bool { color: #BB9AF7; font-style: italic; } .t-cm { color: #565F89; font-style: italic; } .t-kind { color: #E0AF68; font-weight: 500; }
+    .t-api { color: #73DACA; } .t-val { color: #C0CAF5; } .t-tb { color: #F7768E; } .t-tf { color: #BB9AF7; font-style: italic; }
+    .t-tv { color: #7DCFFF; } .t-blk { color: #BB9AF7; }
+    .cv-mini { width: 64px; flex-shrink: 0; position: relative; border-left: 1px solid #16161E; }
+    .cv-mini canvas { position: absolute; inset: 6px 6px 0 6px; }
+    .cv-mini .cv-slider { position: absolute; left: 0; right: 0; background: rgba(122, 162, 247, .09); border-top: 1px solid rgba(122,162,247,.12); border-bottom: 1px solid rgba(122,162,247,.12); transition: top .15s, height .15s; }
+    .cv-term { height: 118px; flex-shrink: 0; border-top: 1px solid #2A2E42; background: #16161E; display: flex; flex-direction: column; }
+    .cv-term-tabs { height: 28px; display: flex; align-items: center; gap: 18px; padding: 0 14px; font: 500 10px 'Inter', sans-serif; letter-spacing: .05em; color: #565F89; flex-shrink: 0; }
+    .cv-term-tabs .on { color: #C0CAF5; box-shadow: inset 0 -1px 0 var(--cv-acc); padding: 6px 0; }
+    .cv-term-tabs .sp { margin-left: auto; color: #4F5373; letter-spacing: 0; }
+    .cv-term-body { flex: 1; padding: 2px 14px 6px; font: 400 11px/16px 'JetBrains Mono', monospace; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+    .cv-term-body div { flex-shrink: 0; white-space: pre; overflow: hidden; text-overflow: ellipsis; animation: cvTab .25s ease both; }
+    .tp { color: #9ECE6A; } .tpp { color: #7AA2F7; } .to { color: #A9B1D6; } .tok { color: #73DACA; } .tdim { color: #565F89; } .tw { color: #E0AF68; }
+    .cv-status { height: 22px; flex-shrink: 0; display: flex; align-items: center; gap: 14px; padding: 0 10px; background: var(--cv-acc); color: #141414; font: 500 10.5px 'Inter', sans-serif; white-space: nowrap; overflow: hidden; transition: background .5s ease; }
+    .cv-status .r { margin-left: auto; display: flex; gap: 14px; }
+    .cv-status span { display: inline-flex; align-items: center; gap: 4px; }
+    @media (max-width: 1279px) { .cv-side { width: 176px; } }
+    .cv-win.cv-compact .cv-side { width: 150px; font-size: 10.5px; }
+    .cv-win.cv-compact .cv-tree div { padding-right: 4px; }
+    @media (max-width: 1023px) {
+      .cv-win { font-size: 9.5px; line-height: 14px; border-radius: 8px; }
+      .cv-side, .cv-mini, .cv-act { display: none; }
+      .cv-ln { height: 14px; } .cv-no { width: 30px; padding-right: 10px; }
+      .cv-caret { height: 12px; vertical-align: -2px; }
+      .cv-title { height: 24px; } .cv-dots i { width: 8px; height: 8px; }
+      .cv-tabs { height: 26px; } .cv-tab { font-size: 10px; padding: 0 10px; }
+      .cv-crumb { height: 20px; font-size: 9.5px; }
+      .cv-term { height: 48px; } .cv-term-tabs { height: 20px; font-size: 8.5px; } .cv-term-body { font-size: 9px; line-height: 13px; }
+      .cv-status { height: 18px; font-size: 9px; gap: 10px; } .cv-status .hide-sm { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cv-caret { animation: none; } .cv-tab, .cv-term-body div { animation: none; } }
+    /* ===== end code viewer ===== */
   </style>
 </head>
 <body class="text-studio-ink antialiased selection:bg-[#141414] selection:text-[#F2F2F0]">
@@ -505,6 +597,48 @@
   <div id="webgl-fallback" class="hidden fixed inset-0 z-[3] flex items-center justify-center pointer-events-none">
     <div class="w-64 h-80 border border-black/15 bg-white/40 backdrop-blur-sm flex items-center justify-center text-xs font-mono text-studio-muted">
       [ 3D VIEWPORT UNAVAILABLE ]
+    </div>
+  </div>
+
+  <!-- Scroll-driven code viewer (alternative to the 3D monolith) -->
+  <div id="code-viewer" aria-hidden="true">
+    <div class="cv-win" id="cv-win">
+      <div class="cv-title">
+        <div class="cv-dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+        <div class="cv-tt"><b id="cv-tt-file">deployment.yaml</b> — infra-platform-project — Visual Studio Code</div>
+        <div style="width:47px"></div>
+      </div>
+      <div class="cv-main">
+        <div class="cv-act">
+          <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 5-6 4-11.5 7.5"/></svg><b class="cv-badge" id="cv-git-badge">1</b></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7" transform="rotate(12 17 7)"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2.8 7.8 3.8 1.9 8.4-5.4 6.8H7.7l-5.4-6.8 1.9-8.4z"/><circle cx="12" cy="12" r="2.4"/><path d="M12 5.5v4.1M12 14.4v4.1M6 9.6l3.8 1.6M14.2 12.8 18 14.4M18 9.6l-3.8 1.6M9.8 12.8 6 14.4"/></svg></span>
+        </div>
+        <div class="cv-side">
+          <div class="cv-sh">EXPLORER</div>
+          <div class="cv-root">⌄ INFRA-PLATFORM-PROJECT</div>
+          <div class="cv-tree" id="cv-tree"></div>
+        </div>
+        <div class="cv-ed">
+          <div class="cv-tabs" id="cv-tabs"></div>
+          <div class="cv-crumb" id="cv-crumb"></div>
+          <div class="cv-body">
+            <div class="cv-code" id="cv-code"><div class="cv-lines" id="cv-lines"></div></div>
+            <div class="cv-mini"><canvas id="cv-mini"></canvas><div class="cv-slider" id="cv-slider"></div></div>
+          </div>
+          <div class="cv-term">
+            <div class="cv-term-tabs"><span>PROBLEMS</span><span>OUTPUT</span><span class="on">TERMINAL</span><span>PORTS</span><span class="sp">zsh ＋ ⌄ ⋯</span></div>
+            <div class="cv-term-body" id="cv-term"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cv-status">
+        <span>⎇ master*</span><span class="hide-sm">⟳</span><span>⊗ 0 ⚠ 0</span><span class="hide-sm" id="cv-ctx">☸ kind-infra-platform</span>
+        <div class="r"><span id="cv-pos">Ln 1, Col 1</span><span class="hide-sm">Spaces: 2</span><span class="hide-sm">UTF-8</span><span class="hide-sm">LF</span><span id="cv-lang">Helm</span><span class="hide-sm">✓ kubeconform</span></div>
+      </div>
     </div>
   </div>
 
@@ -575,7 +709,7 @@
           <span class="hidden sm:inline">US Citizen · Remote US</span>
         </div>
         <div class="hidden sm:flex items-center gap-2">
-          <span id="motion-status-label">LIVE 3D</span>
+          <span id="motion-status-label">LIVE YAML</span>
           <span class="opacity-40">·</span>
           <span class="tabular-nums" id="scroll-pct">00%</span>
         </div>
@@ -1012,7 +1146,7 @@
             <div class="px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-1 items-center">
               <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-studio-subtle">3D Portfolio Rig</span>
               <span class="sm:col-span-2 text-[13px] font-medium flex flex-wrap items-center gap-3">
-                <span>Procedural PBR Hardware Monolith</span>
+                <span>Scroll-typed VS Code viewer · PBR 3D monolith (HUD “3D”)</span>
                 <label class="font-mono text-[10.5px] uppercase tracking-[0.05em] px-2 py-0.5 border border-black/30 hover:bg-studio-ink hover:text-[#F2F2F0] transition-colors cursor-pointer">
                   Load .GLB
                   <input id="glb-file-input" type="file" accept=".glb,.gltf" class="hidden" />
@@ -1049,6 +1183,7 @@
     <button class="hud-btn" data-angle="2" title="Projects Core View">03</button>
     <button class="hud-btn" data-angle="3" title="Delivery Stack">04</button>
     <button class="hud-btn" data-angle="4" title="Skills Stack View">05</button>
+    <button class="hud-btn" id="hud-mode-btn" title="Switch to 3D core" style="width:auto;padding:0 8px">3D</button>
     <button class="hud-btn" id="hud-explode-btn" title="Toggle Exploded Core View">◫</button>
   </div>
 
@@ -1941,6 +2076,7 @@
         animate() {
           if (!this.supported) return;
           requestAnimationFrame(() => this.animate());
+          if (this.paused) return;
           const dt = Math.min(this.clock.getDelta(), 0.05);
           const el = this.clock.getElapsedTime();
           this.pointer.x += (this.pointer.tx - this.pointer.x) * Math.min(1, dt * 4.5);
@@ -1994,6 +2130,373 @@
 
 
       // ============================================================
+      // MODULE 3B: Scroll-driven code viewer (VS Code-style)
+      // Shows real manifests from github.com/the-jodingo/infra-platform-project.
+      // Scrolling types / un-types lines; each finished file opens the next tab.
+      // ============================================================
+      const codeViewer = (function initCodeViewer() {
+        const win = document.getElementById('cv-win');
+        if (!win) return null;
+        const FILES = [{"path": "deploy/helm/infra-platform/templates/deployment.yaml", "name": "deployment.yaml", "helm": true, "after": ["helm lint deploy/helm/infra-platform", "==> Linting deploy/helm/infra-platform", "1 chart(s) linted, 0 chart(s) failed"], "text": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: {{ include \"infra-platform.fullname\" . }}\n  labels:\n    {{- include \"infra-platform.labels\" . | nindent 4 }}\nspec:\n  {{- if not .Values.autoscaling.enabled }}\n  replicas: {{ .Values.replicaCount }}\n  {{- end }}\n  revisionHistoryLimit: 5\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxUnavailable: 0\n      maxSurge: 1\n  selector:\n    matchLabels:\n      {{- include \"infra-platform.selectorLabels\" . | nindent 6 }}\n  template:\n    metadata:\n      labels:\n        {{- include \"infra-platform.labels\" . | nindent 8 }}\n    spec:\n      automountServiceAccountToken: false\n      terminationGracePeriodSeconds: {{ .Values.shutdown.terminationGracePeriodSeconds }}\n      securityContext:\n        runAsNonRoot: true\n        runAsUser: 10001\n        runAsGroup: 10001\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: app\n          image: \"{{ .Values.image.repository }}:{{ .Values.image.tag }}\"\n          imagePullPolicy: {{ .Values.image.pullPolicy }}\n          env:\n            - name: ENVIRONMENT\n              value: {{ .Values.environment | quote }}\n            - name: APP_VERSION\n              value: {{ .Values.image.tag | quote }}\n            - name: PORT\n              value: \"8080\"\n          ports:\n            - name: http\n              containerPort: 8080\n          livenessProbe:\n            httpGet:\n              path: /health\n              port: http\n            initialDelaySeconds: 5\n            periodSeconds: 10\n          readinessProbe:\n            httpGet:\n              path: /ready\n              port: http\n            periodSeconds: 5\n          lifecycle:\n            preStop:\n              # Built-in sleep action (Kubernetes 1.34+), so the image needs no shell.\n              sleep:\n                seconds: {{ .Values.shutdown.preStopSleepSeconds }}\n          resources:\n            {{- toYaml .Values.resources | nindent 12 }}\n          securityContext:\n            allowPrivilegeEscalation: false\n            readOnlyRootFilesystem: true\n            capabilities:\n              drop: [\"ALL\"]\n"}, {"path": "deploy/helm/infra-platform/templates/service.yaml", "name": "service.yaml", "helm": true, "after": ["kubectl -n infra-platform get svc", "NAME             TYPE       PORT(S)", "infra-platform   NodePort   80:30080/TCP"], "text": "apiVersion: v1\nkind: Service\nmetadata:\n  name: {{ include \"infra-platform.fullname\" . }}\n  labels:\n    {{- include \"infra-platform.labels\" . | nindent 4 }}\n  {{- with .Values.service.annotations }}\n  annotations:\n    {{- toYaml . | nindent 4 }}\n  {{- end }}\nspec:\n  type: {{ .Values.service.type }}\n  selector:\n    {{- include \"infra-platform.selectorLabels\" . | nindent 4 }}\n  ports:\n    - name: http\n      port: {{ .Values.service.port }}\n      targetPort: http\n      {{- if and (eq .Values.service.type \"NodePort\") .Values.service.nodePort }}\n      nodePort: {{ .Values.service.nodePort }}\n      {{- end }}\n"}, {"path": "deploy/helm/infra-platform/templates/hpa.yaml", "name": "hpa.yaml", "helm": true, "after": ["kubectl -n infra-platform get hpa", "NAME             TARGETS        MIN  MAX  REPLICAS", "infra-platform   cpu: 12%/60%   2    6    2"], "text": "{{- if .Values.autoscaling.enabled }}\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: {{ include \"infra-platform.fullname\" . }}\n  labels:\n    {{- include \"infra-platform.labels\" . | nindent 4 }}\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: {{ include \"infra-platform.fullname\" . }}\n  minReplicas: {{ .Values.autoscaling.minReplicas }}\n  maxReplicas: {{ .Values.autoscaling.maxReplicas }}\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}\n{{- end }}\n"}, {"path": "deploy/helm/infra-platform/templates/pdb.yaml", "name": "pdb.yaml", "helm": true, "after": ["kubectl -n infra-platform get pdb", "NAME             MIN AVAILABLE   ALLOWED DISRUPTIONS", "infra-platform   1               1"], "text": "{{- if .Values.podDisruptionBudget.enabled }}\napiVersion: policy/v1\nkind: PodDisruptionBudget\nmetadata:\n  name: {{ include \"infra-platform.fullname\" . }}\n  labels:\n    {{- include \"infra-platform.labels\" . | nindent 4 }}\nspec:\n  minAvailable: {{ .Values.podDisruptionBudget.minAvailable }}\n  selector:\n    matchLabels:\n      {{- include \"infra-platform.selectorLabels\" . | nindent 6 }}\n{{- end }}\n"}, {"path": "deploy/argocd/application.yaml", "name": "application.yaml", "helm": false, "after": ["argocd app get infra-platform", "Sync Status:   Synced to master", "Health Status: Healthy"], "text": "# Argo CD Application: keeps the EKS cluster in sync with this repo.\n# A commit that changes the chart or values-eks.yaml (for example, a new\n# image tag from the Jenkins pipeline) is rolled out automatically.\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: infra-platform\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: https://github.com/the-jodingo/infra-platform-project.git\n    targetRevision: master\n    path: deploy/helm/infra-platform\n    helm:\n      releaseName: infra-platform\n      valueFiles:\n        - values.yaml\n        - values-eks.yaml\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: infra-platform\n  syncPolicy:\n    automated:\n      prune: true\n      selfHeal: true\n    syncOptions:\n      - CreateNamespace=true\n"}, {"path": "deploy/helm/infra-platform/templates/servicemonitor.yaml", "name": "servicemonitor.yaml", "helm": true, "after": ["curl -s localhost:8080/metrics | head -2", "# HELP http_requests_total Total HTTP requests by method, path, and status.", "# TYPE http_requests_total counter"], "text": "{{- if .Values.monitoring.serviceMonitor.enabled }}\napiVersion: monitoring.coreos.com/v1\nkind: ServiceMonitor\nmetadata:\n  name: {{ include \"infra-platform.fullname\" . }}\n  labels:\n    {{- include \"infra-platform.labels\" . | nindent 4 }}\n    release: {{ .Values.monitoring.serviceMonitor.releaseLabel }}\nspec:\n  selector:\n    matchLabels:\n      {{- include \"infra-platform.selectorLabels\" . | nindent 6 }}\n  endpoints:\n    - port: http\n      path: /metrics\n      interval: {{ .Values.monitoring.serviceMonitor.interval }}\n{{- end }}\n"}, {"path": "deploy/helm/infra-platform/templates/prometheusrule.yaml", "name": "prometheusrule.yaml", "helm": true, "after": ["promtool check rules monitoring/alerts/rules.yml", "Checking monitoring/alerts/rules.yml", "  SUCCESS: 3 rules found"], "text": "{{- if .Values.monitoring.prometheusRule.enabled }}\napiVersion: monitoring.coreos.com/v1\nkind: PrometheusRule\nmetadata:\n  name: {{ include \"infra-platform.fullname\" . }}\n  labels:\n    {{- include \"infra-platform.labels\" . | nindent 4 }}\n    release: {{ .Values.monitoring.serviceMonitor.releaseLabel }}\nspec:\n  groups:\n    - name: infra-platform\n      rules:\n        - alert: InfraPlatformHighErrorRate\n          expr: |\n            sum(rate(http_requests_total{job=\"{{ include \"infra-platform.fullname\" . }}\",status=~\"5..\"}[5m]))\n              / clamp_min(sum(rate(http_requests_total{job=\"{{ include \"infra-platform.fullname\" . }}\"}[5m])), 1e-9) > 0.05\n          for: 5m\n          labels:\n            severity: warning\n          annotations:\n            summary: More than 5% of requests fail\n        - alert: InfraPlatformPodRestarting\n          expr: increase(kube_pod_container_status_restarts_total{namespace=\"{{ .Release.Namespace }}\",container=\"app\"}[15m]) > 2\n          labels:\n            severity: warning\n          annotations:\n            summary: \"A pod restarted more than twice in 15 minutes\"\n        - alert: InfraPlatformNoReadyPods\n          expr: kube_deployment_status_replicas_available{namespace=\"{{ .Release.Namespace }}\",deployment=\"{{ include \"infra-platform.fullname\" . }}\"} < 1\n          for: 2m\n          labels:\n            severity: critical\n          annotations:\n            summary: \"No ready pods\"\n{{- end }}\n"}];
+        const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+        const TF = new Set(['include', 'toYaml', 'nindent', 'indent', 'quote', 'if', 'end', 'with', 'not', 'and', 'or', 'eq', 'ne', 'range', 'else', 'default', 'printf', 'tpl']);
+
+        // ---------- YAML + Helm tokenizer ----------
+        function tmplTokens(seg) {
+          const out = [];
+          const open = seg.match(/^\{\{-?/)[0];
+          const close = seg.match(/-?\}\}$/)[0];
+          out.push(['tb', open]);
+          const inner = seg.slice(open.length, seg.length - close.length);
+          const re = /("[^"]*"|\.[A-Za-z_][\w.]*|\.|\||\(|\)|[A-Za-z_]\w*|\s+|\d+|.)/g;
+          let m;
+          while ((m = re.exec(inner))) {
+            const t = m[0];
+            let c = 'val';
+            if (t[0] === '"') c = 'str';
+            else if (t[0] === '.') c = 'tv';
+            else if (t === '|' || t === '(' || t === ')') c = 'pn';
+            else if (/^\d+$/.test(t)) c = 'num';
+            else if (/^\s+$/.test(t)) c = 'ws';
+            else if (TF.has(t) || /^[A-Za-z_]/.test(t)) c = 'tf';
+            out.push([c, t]);
+          }
+          out.push(['tb', close]);
+          return out;
+        }
+        function valueTokens(v, key) {
+          const out = [];
+          const lead = v.match(/^\s*/)[0];
+          if (lead) out.push(['ws', lead]);
+          const body = v.slice(lead.length);
+          if (!body) return out;
+          if (body === '|' || body === '>' || body === '|-') { out.push(['blk', body]); return out; }
+          const quoted = body[0] === '"';
+          body.split(/(\{\{-?.*?-?\}\})/).forEach(part => {
+            if (!part) return;
+            if (/^\{\{/.test(part)) { out.push(...tmplTokens(part)); return; }
+            let c = 'val';
+            if (quoted || /^".*"$/.test(part)) c = 'str';
+            else if (key === 'kind') c = 'kind';
+            else if (key === 'apiVersion') c = 'api';
+            else if (/^-?\d+(\.\d+)?[a-z]*$/i.test(part.trim()) && /^\d/.test(part.trim())) c = 'num';
+            else if (/^(true|false|null|~)$/.test(part.trim())) c = 'bool';
+            else if (/^\[.*\]$/.test(part.trim())) {
+              part.split(/("[^"]*")/).forEach(p2 => { if (p2) out.push([p2[0] === '"' ? 'str' : 'pn', p2]); });
+              return;
+            }
+            out.push([c, part]);
+          });
+          return out;
+        }
+        function tokenize(line) {
+          const out = [];
+          const ws = line.match(/^\s*/)[0];
+          if (ws) out.push(['ws', ws]);
+          let rest = line.slice(ws.length);
+          if (!rest) return out;
+          if (rest[0] === '#') { out.push(['cm', rest]); return out; }
+          if (/^\{\{.*\}\}$/.test(rest)) { out.push(...tmplTokens(rest)); return out; }
+          if (rest.startsWith('- ')) { out.push(['pn', '- ']); rest = rest.slice(2); }
+          const km = rest.match(/^([A-Za-z0-9_.\/\-]+)(:)(?=\s|$)(.*)$/);
+          if (km) { out.push(['key', km[1]], ['pn', ':'], ...valueTokens(km[3], km[1])); return out; }
+          out.push(...valueTokens(rest, null));
+          return out;
+        }
+        function renderTokens(toks, maxChars) {
+          let html = '', used = 0;
+          for (const [c, t] of toks) {
+            if (maxChars != null && used >= maxChars) break;
+            let s = t;
+            if (maxChars != null && used + s.length > maxChars) s = s.slice(0, maxChars - used);
+            used += s.length;
+            if (c === 'ws') {
+              // indent guides every 2 spaces at line start
+              if (used === s.length) html += s.replace(/  /g, '<span class="ig">  </span>');
+              else html += s;
+            } else html += `<span class="t-${c}">${esc(s)}</span>`;
+          }
+          return html;
+        }
+        FILES.forEach(f => {
+          f.lines = f.text.replace(/\n$/, '').split('\n');
+          f.toks = f.lines.map(tokenize);
+          f.html = f.toks.map(t => renderTokens(t));
+        });
+        const offsets = [];
+        let total = 0;
+        FILES.forEach(f => { offsets.push(total); total += f.lines.length; });
+
+        // ---------- explorer tree ----------
+        const TREE = [
+          [0, 'd', 'deploy'], [1, 'd', 'argocd'], [2, 'f', 'application.yaml'],
+          [1, 'd', 'helm/infra-platform'], [2, 'f', 'Chart.yaml'], [2, 'f', 'values.yaml'], [2, 'f', 'values-eks.yaml'],
+          [2, 'd', 'templates'], [3, 'f', 'deployment.yaml'], [3, 'f', 'hpa.yaml'], [3, 'f', 'pdb.yaml'],
+          [3, 'f', 'prometheusrule.yaml'], [3, 'f', 'service.yaml'], [3, 'f', 'servicemonitor.yaml'],
+          [0, 'c', 'infrastructure'], [0, 'c', 'monitoring'], [0, 'f', 'Dockerfile'], [0, 'f', 'Makefile'],
+        ];
+        const treeEl = document.getElementById('cv-tree');
+        function renderTree(activeName, openSet) {
+          treeEl.innerHTML = TREE.map(([lvl, kind, name]) => {
+            const pad = 10 + lvl * 12;
+            if (kind !== 'f') return `<div style="padding-left:${pad}px"><span class="chev">${kind === 'd' ? '⌄' : '›'}</span><span>${name}</span></div>`;
+            const yaml = /\.ya?ml$/.test(name);
+            const icon = yaml ? '<span class="fi" style="color:#F7768E">!</span>' : name === 'Dockerfile' ? '<span class="fi" style="color:#7AA2F7">◆</span>' : '<span class="fi" style="color:#E0AF68">≡</span>';
+            const isOpen = openSet.has(name), isAct = name === activeName;
+            const gm = isAct ? '<span class="gm">M</span>' : '';
+            return `<div class="${isOpen ? 'open' : ''} ${isAct ? 'act' : ''}" style="padding-left:${pad + 12}px">${icon}<span>${name}</span>${gm}</div>`;
+          }).join('');
+        }
+
+        // ---------- terminal ----------
+        const termEl = document.getElementById('cv-term');
+        const PROMPT = '<span class="tp">joash@tj-odingo</span> <span class="tpp">infra-platform-project</span> <span class="to">%</span> ';
+        const termLines = [];
+        function term(html) { termLines.push(html); while (termLines.length > 8) termLines.shift(); termEl.innerHTML = termLines.map(l => `<div>${l}</div>`).join(''); }
+        term(PROMPT + '<span class="to">kubectl config use-context kind-infra-platform</span>');
+        term('<span class="to">Switched to context "kind-infra-platform".</span>');
+        let doneMax = -1;
+        function fileDone(i) {
+          const f = FILES[i];
+          if (!f || !f.after) return;
+          f.after.forEach((l, k) => setTimeout(() => term(k === 0 ? PROMPT + `<span class="to">${esc(l)}</span>` : `<span class="${/^NAME|^==>|^#/.test(l) ? 'tdim' : /SUCCESS|Synced|Healthy|linted/.test(l) ? 'tok' : 'to'}">${esc(l)}</span>`), k * 160));
+        }
+
+        // ---------- state ----------
+        const codeEl = document.getElementById('cv-code');
+        const linesEl = document.getElementById('cv-lines');
+        const tabsEl = document.getElementById('cv-tabs');
+        const crumbEl = document.getElementById('cv-crumb');
+        const posEl = document.getElementById('cv-pos');
+        const miniEl = document.getElementById('cv-mini');
+        const sliderEl = document.getElementById('cv-slider');
+        const INTRO = 22;
+        let target = INTRO, shown = 0, expanded = false, lastKey = '', lastTabsKey = '', scrollY = 0, scrollTarget = 0;
+        let enabled = true;
+
+        function fileAt(line) {
+          let i = 0;
+          while (i < FILES.length - 1 && line >= offsets[i + 1]) i++;
+          return i;
+        }
+        function crumbsFor(f, li) {
+          const parts = [];
+          const indentOf = (s) => { const m = s.match(/^(\s*)(- )?/); return m[1].length + (m[2] ? 2 : 0); };
+          let ind = indentOf(f.lines[li] || '');
+          for (let j = li - 1; j >= 0 && ind > 0; j--) {
+            const s = f.lines[j];
+            const km = s.match(/^(\s*)(- )?([A-Za-z0-9_.\/\-]+):/);
+            if (!km) continue;
+            const ji = km[1].length + (km[2] ? 2 : 0);
+            if (ji < ind) { parts.unshift(km[3]); ind = ji; }
+          }
+          return parts;
+        }
+        function drawMini(f, upto, curLi, viewTop, viewLines) {
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          const w = miniEl.parentElement.clientWidth - 12, h = miniEl.parentElement.clientHeight - 6;
+          if (w <= 0 || h <= 0) return;
+          if (miniEl.width !== Math.round(w * dpr) || miniEl.height !== Math.round(h * dpr)) {
+            miniEl.width = Math.round(w * dpr); miniEl.height = Math.round(h * dpr);
+            miniEl.style.width = w + 'px'; miniEl.style.height = h + 'px';
+          }
+          const ctx = miniEl.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          const COL = { key: '#7AA2F7', str: '#9ECE6A', num: '#FF9E64', bool: '#BB9AF7', cm: '#565F89', kind: '#E0AF68', api: '#73DACA', val: '#A9B1D6', tb: '#F7768E', tf: '#BB9AF7', tv: '#7DCFFF', pn: '#89DDFF', blk: '#BB9AF7' };
+          const lh = Math.min(3, h / Math.max(1, f.lines.length));
+          for (let i = 0; i <= Math.min(upto, f.lines.length - 1); i++) {
+            let x = 0;
+            for (const [c, t] of f.toks[i]) {
+              const tw = t.length * 0.9;
+              if (c !== 'ws') { ctx.fillStyle = COL[c] || '#A9B1D6'; ctx.globalAlpha = i === curLi ? 1 : 0.7; ctx.fillRect(x, i * lh, Math.max(0.5, tw - 0.4), Math.max(1, lh - 1)); }
+              x += tw;
+              if (x > w) break;
+            }
+          }
+          ctx.globalAlpha = 1;
+          sliderEl.style.top = (6 + viewTop * lh) + 'px';
+          sliderEl.style.height = Math.max(10, viewLines * lh) + 'px';
+        }
+
+        function render(force) {
+          const s = Math.max(0, Math.min(total, shown));
+          const g = Math.min(total - 1, Math.floor(s));
+          const fi = fileAt(g);
+          const f = FILES[fi];
+          let li = g - offsets[fi];
+          const frac = s - Math.floor(s);
+          const lineLen = f.lines[li].length;
+          let chars = s >= total ? lineLen : Math.round(frac * lineLen);
+          const key = `${fi}:${li}:${chars}`;
+          if (!force && key === lastKey) return;
+          lastKey = key;
+
+          // tabs: every file up to fi is open
+          const tabsKey = `${fi}`;
+          if (tabsKey !== lastTabsKey) {
+            lastTabsKey = tabsKey;
+            const start = Math.max(0, fi - 3);
+            tabsEl.innerHTML = FILES.slice(start, fi + 1).map((x, k) => {
+              const on = start + k === fi;
+              return `<div class="cv-tab ${on ? 'on' : ''}"><span style="color:#F7768E;font:700 10px 'JetBrains Mono',monospace">!</span>${x.name}${on ? '<span class="dot"></span>' : '<span class="x">×</span>'}</div>`;
+            }).join('');
+            document.getElementById('cv-tt-file').textContent = f.name;
+            document.getElementById('cv-lang').textContent = f.helm ? 'Helm' : 'YAML';
+            renderTree(f.name, new Set(FILES.slice(0, fi + 1).map(x => x.name)));
+            document.getElementById('cv-git-badge').textContent = String(fi + 1);
+            if (fi - 1 > doneMax) { for (let d = doneMax + 1; d < fi; d++) fileDone(d); doneMax = fi - 1; }
+          }
+          if (s >= total && doneMax < FILES.length - 1) { fileDone(FILES.length - 1); doneMax = FILES.length - 1; }
+
+          // lines
+          let html = '';
+          for (let i = 0; i <= li; i++) {
+            const cur = i === li;
+            const tx = cur ? renderTokens(f.toks[i], chars) + '<span class="cv-caret"></span>' : f.html[i];
+            html += `<div class="cv-ln${cur ? ' cur' : ''}"><span class="cv-no">${i + 1}</span><span class="cv-tx">${tx}</span></div>`;
+          }
+          linesEl.innerHTML = html;
+
+          crumbEl.innerHTML = [...f.path.split('/').slice(0, -1), `<b>${f.name}</b>`, ...crumbsFor(f, li)].map((p, i) => (i ? '<span class="sep">›</span>' : '') + `<span>${p}</span>`).join('');
+          posEl.textContent = `Ln ${li + 1}, Col ${chars + 1}`;
+
+          const lh = window.innerWidth < 1024 ? 14 : 18;
+          const vis = Math.max(4, Math.floor((codeEl.clientHeight - 6) / lh));
+          scrollTarget = Math.max(0, li - Math.floor(vis * (window.innerWidth < 1024 ? 0.8 : 0.62))) * lh;
+          if (window.innerWidth >= 1024) drawMini(f, li, li, scrollTarget / lh, vis);
+        }
+
+        // ---------- pose (position in viewport, driven by section) ----------
+        const SECTIONS = ['overview', 'experience', 'projects', 'stack', 'skills'];
+        const DESK = [
+          { cx: .70, cy: .55, ry: -17, rx: 6, rz: 0, s: 1, o: 1 },
+          { cx: .27, cy: .53, ry: 16, rx: 5, rz: 0, s: .95, o: 1 },
+          { cx: .74, cy: .52, ry: -10, rx: 4, rz: 0, s: .9, o: .14 },
+          { cx: .50, cy: .52, ry: 0, rx: 9, rz: 0, s: .84, o: .07 },
+          { cx: .755, cy: .50, ry: -18, rx: 6, rz: 0, s: .7, o: 1 },
+        ];
+        const MOB = [
+          { cx: .5, cy: 0, ry: 0, rx: 10, rz: 0, s: 1, o: 1 },
+          { cx: .5, cy: 0, ry: -6, rx: 8, rz: 0, s: .94, o: .16 },
+          { cx: .5, cy: 0, ry: 6, rx: 8, rz: 0, s: .94, o: .12 },
+          { cx: .5, cy: 0, ry: 0, rx: 10, rz: 0, s: .9, o: .08 },
+          { cx: .5, cy: 0, ry: 0, rx: 10, rz: 0, s: .94, o: .2 },
+        ];
+        let anchors = [0, .25, .5, .75, 1];
+        function measure() {
+          const dh = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          anchors = SECTIONS.map((id, i) => {
+            const el = document.getElementById(id);
+            return el ? Math.max(0, Math.min(1, (el.offsetTop - window.innerHeight * 0.35) / dh)) : i / 4;
+          });
+          anchors[0] = 0;
+          const mob = window.innerWidth < 1024;
+          const W = mob ? Math.min(window.innerWidth * 0.92, 560) : Math.min(window.innerWidth * 0.5, 820);
+          win.classList.toggle('cv-compact', !mob && W < 760);
+          const H = mob ? Math.max(230, window.innerHeight * 0.35) : Math.min(window.innerHeight * 0.64, 580);
+          win.style.width = W + 'px';
+          win.style.height = H + 'px';
+          lastKey = '';
+        }
+        const cur = { cx: .7, cy: .55, ry: -17, rx: 6, rz: 0, s: 1, o: 0 };
+        const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+        window.addEventListener('pointermove', (e) => { pointer.tx = e.clientX / window.innerWidth - 0.5; pointer.ty = e.clientY / window.innerHeight - 0.5; }, { passive: true });
+        function poseFor(p) {
+          const set = window.innerWidth < 1024 ? MOB : DESK;
+          let i = 0;
+          while (i < anchors.length - 1 && p >= anchors[i + 1]) i++;
+          if (i >= anchors.length - 1) return set[set.length - 1];
+          const a = set[i], b = set[i + 1];
+          let t = (p - anchors[i]) / Math.max(1e-6, anchors[i + 1] - anchors[i]);
+          t = Math.max(0, Math.min(1, t));
+          // hold the pose for most of the section, transition near its end
+          t = Math.max(0, Math.min(1, (t - 0.55) / 0.45));
+          const e = t * t * (3 - 2 * t);
+          const o = {};
+          for (const k in a) o[k] = a[k] + (b[k] - a[k]) * e;
+          return o;
+        }
+
+        let progress = 0;
+        function setProgress(p) {
+          progress = p;
+          target = INTRO + p * (total - INTRO);
+          if (expanded) {
+            const fi = fileAt(Math.min(total - 1, Math.floor(target)));
+            target = Math.max(target, offsets[fi] + FILES[fi].lines.length - 0.001);
+          }
+          if (prefersReducedMotion) shown = target;
+        }
+
+        let last = performance.now();
+        function frame(now) {
+          requestAnimationFrame(frame);
+          if (!enabled) return;
+          const dt = Math.min(0.05, (now - last) / 1000); last = now;
+          const diff = target - shown;
+          if (Math.abs(diff) > 0.0005) {
+            // typing speed: ~14 lines/s minimum, faster when far behind
+            const step = Math.max(14 * dt, Math.abs(diff) * Math.min(1, dt * 3.2));
+            shown += Math.sign(diff) * Math.min(Math.abs(diff), step);
+          }
+          render(false);
+          scrollY += (scrollTarget - scrollY) * Math.min(1, dt * 10);
+          linesEl.style.transform = `translateY(${-scrollY.toFixed(1)}px)`;
+
+          const tp = poseFor(progress);
+          const k = prefersReducedMotion ? 1 : Math.min(1, dt * 4.5);
+          for (const key in cur) cur[key] += (tp[key] - cur[key]) * k;
+          pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 4);
+          pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 4);
+          const mob = window.innerWidth < 1024;
+          const W = win.offsetWidth, H = win.offsetHeight;
+          const x = cur.cx * window.innerWidth - W / 2;
+          const y = mob ? 92 : cur.cy * window.innerHeight - H / 2;
+          const float = prefersReducedMotion ? 0 : Math.sin(now / 1100) * 5;
+          const ry = cur.ry + (prefersReducedMotion ? 0 : pointer.x * 8);
+          const rx = cur.rx - (prefersReducedMotion ? 0 : pointer.y * 6);
+          win.style.transform = `translate3d(${x.toFixed(1)}px, ${(y + float).toFixed(1)}px, 0) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${cur.s.toFixed(3)})`;
+          win.style.opacity = cur.o.toFixed(3);
+        }
+
+        measure();
+        window.addEventListener('resize', measure);
+        window.addEventListener('load', measure);
+        setTimeout(measure, 1200);
+        setProgress(0);
+        render(true);
+        requestAnimationFrame(frame);
+
+        return {
+          setProgress,
+          setAccent(hex) { win.style.setProperty('--cv-acc', hex); },
+          setEnabled(v) { enabled = v; if (v) { measure(); render(true); } },
+          toggleExpand() { expanded = !expanded; setProgress(progress); return expanded; },
+        };
+      })();
+
+      // Viewer mode: VS Code editor (default) or the original 3D monolith
+      const VIEWER_KEY = 'tj-viewer-mode';
+      function applyViewerMode(mode) {
+        const editor = mode !== '3d' && !!codeViewer;
+        document.body.classList.toggle('viewer-editor', editor);
+        document.body.classList.toggle('viewer-3d', !editor);
+        if (productScene) productScene.paused = editor;
+        if (codeViewer) codeViewer.setEnabled(editor);
+        const hb = document.getElementById('hud-mode-btn');
+        if (hb) { hb.textContent = editor ? '3D' : '</>'; hb.title = editor ? 'Switch to 3D core' : 'Switch to code editor'; }
+        const lbl = document.getElementById('explode-btn-label');
+        if (lbl && !(productScene && productScene.exploded)) lbl.textContent = editor ? 'Expand Manifest' : 'Exploded Core';
+        const ml = document.getElementById('motion-status-label');
+        if (ml && !prefersReducedMotion) ml.textContent = editor ? 'LIVE YAML' : 'LIVE 3D';
+        try { localStorage.setItem(VIEWER_KEY, editor ? 'editor' : '3d'); } catch (e) {}
+      }
+      let viewerMode = 'editor';
+      try { viewerMode = localStorage.getItem(VIEWER_KEY) || 'editor'; } catch (e) {}
+      applyViewerMode(viewerMode);
+
+      // ============================================================
       // MODULE 4: Delivery Stack variants (Docker / K8s / Jenkins / Argo CD / Prometheus / Grafana)
       // Config strings mirror github.com/the-jodingo/infra-platform-project; telemetry is simulated.
       // ============================================================
@@ -2019,6 +2522,7 @@
               productScene.emberCoreMat.emissive.copy(col);
               if (productScene.coreLight) productScene.coreLight.color.copy(col);
             }
+            if (codeViewer) codeViewer.setAccent(hex);
           } catch (e) {}
         }
         let coreTinted = false;
@@ -2454,6 +2958,7 @@
         const dh = document.documentElement.scrollHeight - window.innerHeight;
         const p = dh > 0 ? Math.max(0, Math.min(1, window.scrollY / dh)) : 0;
         productScene.applyMilestone(p, prefersReducedMotion);
+        if (codeViewer) codeViewer.setProgress(p);
         if (progressBar) progressBar.style.width = `${(p * 100).toFixed(2)}%`;
         if (scrollPctEl) scrollPctEl.textContent = `${String(Math.round(p * 100)).padStart(2, '0')}%`;
         if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 24);
@@ -2500,6 +3005,15 @@
       const explodeLabel = document.getElementById('explode-btn-label');
       const hudExplodeBtn = document.getElementById('hud-explode-btn');
       function handleExplode() {
+        if (codeViewer && document.body.classList.contains('viewer-editor')) {
+          const open = codeViewer.toggleExpand();
+          explodeBtn.setAttribute('aria-pressed', String(open));
+          explodeBtn.classList.toggle('is-active', open);
+          hudExplodeBtn.classList.toggle('active', open);
+          explodeLabel.textContent = open ? 'Collapse Manifest' : 'Expand Manifest';
+          showToast(open ? 'Full manifest expanded' : 'Back to scroll-typed view');
+          return;
+        }
         const open = productScene.toggleExplode();
         explodeBtn.setAttribute('aria-pressed', String(open));
         explodeBtn.classList.toggle('is-active', open);
@@ -2509,6 +3023,11 @@
       }
       explodeBtn.addEventListener('click', handleExplode);
       hudExplodeBtn.addEventListener('click', handleExplode);
+      document.getElementById('hud-mode-btn').addEventListener('click', () => {
+        const toEditor = !document.body.classList.contains('viewer-editor');
+        applyViewerMode(toEditor ? 'editor' : '3d');
+        showToast(toEditor ? 'Code editor view' : '3D core view');
+      });
 
       // Mobile menu
       const mmBtn = document.getElementById('btn-mobile-menu');
@@ -2545,7 +3064,7 @@
       // Custom GLB loader
       document.getElementById('glb-file-input').addEventListener('change', (e) => {
         const f = e.target.files && e.target.files[0];
-        if (f) productScene.loadExternalGLB(f);
+        if (f) { applyViewerMode('3d'); productScene.loadExternalGLB(f); }
       });
 
       // Contact form opens mailto draft
