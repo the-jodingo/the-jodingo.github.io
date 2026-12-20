@@ -2368,7 +2368,7 @@
           { title: 'Requests per second by path', unit: 'req/s', get: () => series.rps, multi: true },
           { title: 'Error ratio (5xx)', unit: '%', get: () => ({ ratio: series.err }), fmt: v => (v * 100).toFixed(2) + '%', thr: 0.05 },
           { title: 'p95 latency', unit: 's', get: () => ({ p95: series.p95 }), fmt: v => (v * 1000).toFixed(0) + ' ms', thr: 0.5 },
-          { title: 'Responses by status', unit: 'req/s', get: () => series.status, multi: true, colors: ['#73BF69', '#F2495C', '#F2CC0C'] },
+          { title: 'Responses by status', unit: 'req/s', get: () => series.status, multi: true, colors: ['#73BF69', '#F2CC0C', '#F2495C'] },
         ];
         let grafRange = 15, grafPaused = false;
         function drawGrafana() {
