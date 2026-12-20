@@ -806,15 +806,9 @@
 
             <div class="hairline mb-5"></div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[12.5px]">
-              <div>
-                <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-studio-subtle mb-1">Education</div>
-                <div class="font-medium text-studio-ink">Associates in Electrical &amp; Electronics Engineering (2017)</div>
-              </div>
-              <div>
-                <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-studio-subtle mb-1">Certifications (In Progress)</div>
-                <div class="font-medium text-studio-ink">AWS Solutions Architect (Q4 2026) · DevOps Pro (Q1 2027)</div>
-              </div>
+            <div class="text-[12.5px]">
+              <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-studio-subtle mb-1">Education</div>
+              <div class="font-medium text-studio-ink">Associates in Electrical &amp; Electronics Engineering (2017)</div>
             </div>
           </div>
         </div>
@@ -853,7 +847,7 @@
             <button class="spec-pill secondary" data-proj-filter="jenkins">Jenkins (<span data-count="jenkins"></span>)</button>
             <button class="spec-pill secondary" data-proj-filter="gitops">Argo CD (<span data-count="gitops"></span>)</button>
             <button class="spec-pill secondary" data-proj-filter="obs">Prometheus / Grafana (<span data-count="obs"></span>)</button>
-            <button class="spec-pill secondary" data-proj-filter="ansible">Ansible (<span data-count="ansible"></span>)</button>
+            <button class="spec-pill secondary" data-proj-filter="ai">GenAI (<span data-count="ai"></span>)</button>
           </div>
 
           <div class="relative w-full lg:w-72">
@@ -1277,7 +1271,7 @@
           <div><span class="text-white/50">$</span> whoami</div>
           <div class="text-white/90 mb-1.5">joash-odingo · cloud &amp; devops engineer</div>
           <div><span class="text-white/50">$</span> ls -1 ./portfolio | wc -l</div>
-          <div class="text-[#FF6A1A]"><span data-proj-total>16</span> verified labs &amp; AWS/IaC projects</div>
+          <div class="text-[#FF6A1A]"><span data-proj-total>16</span> public repositories</div>
         </div>
 
         <form id="contact-form" class="mt-6 space-y-3">
@@ -1347,29 +1341,7 @@
       // MODULE 1: Verified Portfolio Repositories & Projects Data
       // ============================================================
       const portfolioProjects = [
-        // AWS / Terraform
-        {
-          id: 'terraform-aws-ec2-tier',
-          cat: 'aws',
-          tag: 'AWS · Terraform',
-          name: 'terraform-aws-ec2-tier',
-          desc: 'Modular 3-tier AWS architecture (VPC, subnets, EC2, ALB, Auto Scaling, RDS) with IMDSv2, AWS Systems Manager (SSM), Secrets Manager, Checkov, and tflint validation.',
-          stack: ['Terraform', 'AWS VPC', 'EC2/ALB', 'RDS', 'IMDSv2', 'Checkov', 'tflint'],
-          status: 'Resume Highlight',
-          cmd: 'terraform init && terraform fmt -check && terraform validate',
-          url: 'https://github.com/the-jodingo/terraform-aws-ec2-tier'
-        },
-        {
-          id: 'terraform-aws-cost-guardrails',
-          cat: 'aws',
-          tag: 'AWS · FinOps',
-          name: 'terraform-aws-cost-guardrails',
-          desc: 'Automated cost guardrails pairing AWS Budgets with a Python Lambda idle-resource reporter and KMS-encrypted SNS notifications.',
-          stack: ['Terraform', 'AWS Budgets', 'Python Lambda', 'KMS', 'SNS'],
-          status: 'Resume Highlight',
-          cmd: 'terraform plan -var-file=guardrails.tfvars',
-          url: 'https://github.com/the-jodingo/terraform-aws-cost-guardrails'
-        },
+        // Public repositories on github.com/the-jodingo
         {
           id: 'infra-platform-project',
           cat: 'aws', cats: ['aws', 'docker', 'k8s', 'jenkins', 'gitops', 'obs'],
@@ -1381,119 +1353,49 @@
           cmd: 'git clone https://github.com/the-jodingo/infra-platform-project.git && make up',
           url: 'https://github.com/the-jodingo/infra-platform-project'
         },
-        // Docker (5)
         {
-          id: 'devops-docker-multistage-node-api',
-          cat: 'docker',
-          tag: 'Docker 01',
-          name: 'devops-docker-multistage-node-api',
-          desc: 'Multi-stage Node.js API container running as non-root UID 1000:1000 with JSON exec healthcheck and clean hadolint pass.',
-          stack: ['Docker', 'Node.js', 'Multi-Stage', 'Non-Root', 'Hadolint'],
-          status: 'Verified PASS',
-          cmd: 'git clone https://github.com/the-jodingo/devops-docker-multistage-node-api.git',
-          url: 'https://github.com/the-jodingo/devops-docker-multistage-node-api'
+          id: 'terraform-aws-ec2-tier',
+          cat: 'aws',
+          tag: 'AWS · Terraform',
+          name: 'terraform-aws-ec2-tier',
+          desc: 'Modular 3-tier AWS architecture (VPC, subnets, EC2, ALB, Auto Scaling, RDS) with IMDSv2, AWS Systems Manager (SSM), Secrets Manager, Checkov, and tflint validation.',
+          stack: ['Terraform', 'AWS VPC', 'EC2/ALB', 'RDS', 'IMDSv2', 'Checkov', 'tflint'],
+          status: 'Public',
+          cmd: 'terraform init && terraform fmt -check && terraform validate',
+          url: 'https://github.com/the-jodingo/terraform-aws-ec2-tier'
         },
         {
-          id: 'devops-docker-compose-fullstack',
-          cat: 'docker',
-          tag: 'Docker 02',
-          name: 'devops-docker-compose-fullstack',
-          desc: 'Full-stack Nginx + Flask + PostgreSQL + Redis Compose stack with service healthchecks and verified DB round-trip persistence.',
-          stack: ['Docker Compose', 'Nginx', 'Flask', 'PostgreSQL', 'Redis'],
-          status: 'Verified PASS',
-          cmd: 'git clone https://github.com/the-jodingo/devops-docker-compose-fullstack.git && docker compose up -d',
-          url: 'https://github.com/the-jodingo/devops-docker-compose-fullstack'
+          id: 'terraform-aws-cost-guardrails',
+          cat: 'aws',
+          tag: 'AWS · FinOps',
+          name: 'terraform-aws-cost-guardrails',
+          desc: 'Automated cost guardrails pairing AWS Budgets with a Python Lambda idle-resource reporter and KMS-encrypted SNS notifications.',
+          stack: ['Terraform', 'AWS Budgets', 'Python Lambda', 'KMS', 'SNS'],
+          status: 'Public',
+          cmd: 'terraform plan -var-file=guardrails.tfvars',
+          url: 'https://github.com/the-jodingo/terraform-aws-cost-guardrails'
         },
         {
-          id: 'devops-docker-hardened-python-image',
-          cat: 'docker',
-          tag: 'Docker 03',
-          name: 'devops-docker-hardened-python-image',
-          desc: 'Security-hardened Python image verified under --read-only root filesystem and --cap-drop ALL serving /health 200.',
-          stack: ['Docker', 'Python', 'Read-Only FS', 'Capabilities Drop'],
-          status: 'Verified PASS',
-          cmd: 'docker run --rm --read-only --cap-drop ALL hardened-python-app',
-          url: 'https://github.com/the-jodingo/devops-docker-hardened-python-image'
-        },
-        {
-          id: 'devops-docker-ci-ghcr-pipeline',
-          cat: 'docker',
-          tag: 'Docker 04',
-          name: 'devops-docker-ci-ghcr-pipeline',
-          desc: 'GitHub Actions Buildx CI pipeline with layer caching, branch/SHA tagging, and automated image publishing to GHCR via short-lived GITHUB_TOKEN.',
-          stack: ['GitHub Actions', 'Docker Buildx', 'GHCR', 'Caching'],
-          status: 'Verified PASS',
-          cmd: 'git clone https://github.com/the-jodingo/devops-docker-ci-ghcr-pipeline.git',
-          url: 'https://github.com/the-jodingo/devops-docker-ci-ghcr-pipeline'
-        },
-        {
-          id: 'devops-docker-monitoring-stack',
-          cat: 'docker', cats: ['docker', 'obs'],
-          tag: 'Docker 05',
-          name: 'devops-docker-monitoring-stack',
-          desc: 'Prometheus, Grafana, cAdvisor, and Nginx monitoring stack designed for Linux hosts (node-exporter root mount noted on macOS Docker Desktop).',
-          stack: ['Prometheus', 'Grafana', 'cAdvisor', 'node-exporter', 'Nginx'],
-          status: 'Partial (macOS)',
-          cmd: 'git clone https://github.com/the-jodingo/devops-docker-monitoring-stack.git',
-          url: 'https://github.com/the-jodingo/devops-docker-monitoring-stack'
-        },
-        // Kubernetes (5)
-        {
-          id: 'devops-k8s-deployment-service',
-          cat: 'k8s',
-          tag: 'Kubernetes 01',
-          name: 'devops-k8s-deployment-service',
-          desc: '3-replica Nginx Deployment with readiness/liveness probes, resource requests/limits, maxUnavailable: 0 rolling updates, and ClusterIP Service.',
-          stack: ['Kubernetes', 'Deployment', 'Probes', 'Rolling Update', 'ClusterIP'],
-          status: 'kubeconform PASS',
-          cmd: 'kubectl apply -f namespace.yaml -f deployment.yaml -f service.yaml',
-          url: 'https://github.com/the-jodingo/devops-k8s-deployment-service'
-        },
-        {
-          id: 'devops-k8s-configmap-secret',
-          cat: 'k8s',
-          tag: 'Kubernetes 02',
-          name: 'devops-k8s-configmap-secret',
-          desc: 'Decoupled app configuration and Secret injection manifests (5 resources validated statically with kubeconform against K8s 1.29).',
-          stack: ['Kubernetes', 'ConfigMap', 'Secrets', 'kubeconform'],
-          status: 'kubeconform PASS',
-          cmd: 'kubeconform -strict -kubernetes-version 1.29.0 .',
-          url: 'https://github.com/the-jodingo/devops-k8s-configmap-secret'
-        },
-        {
-          id: 'devops-k8s-ingress-hpa',
-          cat: 'k8s',
-          tag: 'Kubernetes 03',
+          id: 'devops-k8s-ingress-hpa', cat: 'k8s', cats: ['k8s'], tag: 'Kubernetes · kind',
           name: 'devops-k8s-ingress-hpa',
-          desc: 'HTTP Ingress routing paired with Horizontal Pod Autoscaling manifests (5 resources validated, shellcheck clean).',
-          stack: ['Kubernetes', 'Ingress', 'HPA', 'Autoscaling'],
-          status: 'kubeconform PASS',
-          cmd: 'git clone https://github.com/the-jodingo/devops-k8s-ingress-hpa.git',
-          url: 'https://github.com/the-jodingo/devops-k8s-ingress-hpa'
+          desc: 'Local kind lab: a CPU-heavy app exposed through an Ingress hostname, with a HorizontalPodAutoscaler scaling it from 1 to 6 pods under load and back down when the load stops.',
+          stack: ['Kubernetes', 'kind', 'Ingress', 'HPA', 'metrics-server'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/devops-k8s-ingress-hpa.git', url: 'https://github.com/the-jodingo/devops-k8s-ingress-hpa'
         },
         {
-          id: 'devops-k8s-statefulset-postgres',
-          cat: 'k8s',
-          tag: 'Kubernetes 04',
-          name: 'devops-k8s-statefulset-postgres',
-          desc: 'PostgreSQL StatefulSet with headless Service, volumeClaimTemplates PVC persistence across pod deletion, and exec-based probes.',
-          stack: ['Kubernetes', 'StatefulSet', 'PostgreSQL', 'PVC', 'Headless Svc'],
-          status: 'kubeconform PASS',
-          cmd: 'kubectl apply -f namespace.yaml -f secret.yaml -f service.yaml -f statefulset.yaml',
-          url: 'https://github.com/the-jodingo/devops-k8s-statefulset-postgres'
+          id: 'el-fogon-barbacoa', cat: 'docker', cats: ['docker'], tag: 'Docker · End to End',
+          name: 'el-fogon-barbacoa',
+          desc: 'Storefront and REST API on Node.js 24, packaged with a hardened multi-stage Dockerfile, run with Docker Compose and published to Docker Hub (tjodingo/el-fogon-barbacoa).',
+          stack: ['Docker', 'Multi-Stage', 'Docker Compose', 'Docker Hub', 'Node.js 24'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/el-fogon-barbacoa.git && docker compose up -d', url: 'https://github.com/the-jodingo/el-fogon-barbacoa'
         },
         {
-          id: 'devops-k8s-rbac-networkpolicy',
-          cat: 'k8s',
-          tag: 'Kubernetes 05',
-          name: 'devops-k8s-rbac-networkpolicy',
-          desc: 'Secure-by-default namespace combining Pod Security Admission (restricted), least-privilege RBAC, and default-deny Calico NetworkPolicy.',
-          stack: ['Kubernetes', 'RBAC', 'NetworkPolicy', 'Pod Security', 'Calico'],
-          status: 'Pending push',
-          cmd: 'kubectl auth can-i list pods -n secure-demo --as=system:serviceaccount:secure-demo:app-reader',
-          url: 'https://github.com/the-jodingo/devops-k8s-rbac-networkpolicy'
+          id: 'Prime', cat: 'docker', cats: ['docker'], tag: 'Docker · Tomcat',
+          name: 'Prime',
+          desc: 'Java web app styled like a streaming site, packaged as a WAR and run on Apache Tomcat 9, either directly or in Docker.',
+          stack: ['Java', 'Maven', 'Docker', 'Tomcat 9'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/Prime.git && docker build -t prime .', url: 'https://github.com/the-jodingo/Prime'
         },
-        // Jenkins CI/CD (public repos)
         {
           id: 'fleetops-dispatch', cat: 'jenkins', cats: ['jenkins', 'docker'], tag: 'Jenkins · Spring Boot',
           name: 'fleetops-dispatch',
@@ -1536,39 +1438,19 @@
           stack: ['Jenkins', 'Maven', 'JSP', 'Tomcat 9', 'EC2'],
           status: 'Public', cmd: 'git clone https://github.com/the-jodingo/Hotstar-App.git', url: 'https://github.com/the-jodingo/Hotstar-App'
         },
-        // Ansible (3)
         {
-          id: 'devops-ansible-webserver-nginx',
-          cat: 'ansible',
-          tag: 'Ansible 01',
-          name: 'devops-ansible-webserver-nginx',
-          desc: 'Reusable, idempotent Nginx web server Ansible role passing both syntax-check and ansible-lint with zero findings.',
-          stack: ['Ansible', 'Nginx', 'Linux', 'ansible-lint'],
-          status: 'ansible-lint PASS',
-          cmd: 'ansible-playbook site.yml --syntax-check && ansible-lint',
-          url: 'https://github.com/the-jodingo/devops-ansible-webserver-nginx'
+          id: 'Netflix-Project', cat: 'jenkins', cats: ['jenkins'], tag: 'Jenkins · Tomcat',
+          name: 'Netflix-Project',
+          desc: 'Practice CI/CD project: Maven packages a Netflix-style sign-in page as a WAR, and a Jenkins pipeline builds it and deploys it to Apache Tomcat.',
+          stack: ['Jenkins', 'Maven', 'WAR', 'Tomcat'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/Netflix-Project.git && mvn clean package', url: 'https://github.com/the-jodingo/Netflix-Project'
         },
         {
-          id: 'devops-ansible-server-hardening',
-          cat: 'ansible',
-          tag: 'Ansible 02',
-          name: 'devops-ansible-server-hardening',
-          desc: 'Automated Linux server hardening baseline playbook passing syntax-check and ansible-lint with zero findings.',
-          stack: ['Ansible', 'SSH Hardening', 'CIS Baseline', 'Linux'],
-          status: 'ansible-lint PASS',
-          cmd: 'ansible-playbook site.yml --check --diff -K',
-          url: 'https://github.com/the-jodingo/devops-ansible-server-hardening'
-        },
-        {
-          id: 'devops-ansible-docker-install-deploy',
-          cat: 'ansible',
-          tag: 'Ansible 03',
-          name: 'devops-ansible-docker-install-deploy',
-          desc: 'Two-role playbook installing Docker Engine via official deb822_repository signing key and deploying containers via community.docker.',
-          stack: ['Ansible', 'Docker', 'deb822_repository', 'community.docker'],
-          status: 'Syntax PASS',
-          cmd: 'ansible-galaxy collection install -r requirements.yml && ansible-playbook site.yml -K',
-          url: 'https://github.com/the-jodingo/devops-ansible-docker-install-deploy'
+          id: 'Nov26_GenAi_Agentic', cat: 'ai', cats: ['ai'], tag: 'GenAI · RAG',
+          name: 'Nov26_GenAi_Agentic',
+          desc: 'Retrieval-augmented generation in Python: document loading, chunking, embeddings in a Chroma vector store, query expansion and reranking, and a streaming chat front end.',
+          stack: ['Python', 'RAG', 'ChromaDB', 'Embeddings', 'Reranking'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/Nov26_GenAi_Agentic.git && pip install -r requirements.txt', url: 'https://github.com/the-jodingo/Nov26_GenAi_Agentic'
         }
       ];
 
@@ -1592,7 +1474,10 @@
         document.querySelectorAll('[data-proj-total]').forEach(el => { el.textContent = String(portfolioProjects.length); });
         document.querySelectorAll('[data-count]').forEach(el => {
           const k = el.getAttribute('data-count');
-          el.textContent = String(portfolioProjects.filter(p => (p.cats || [p.cat]).includes(k)).length);
+          const n = portfolioProjects.filter(p => (p.cats || [p.cat]).includes(k)).length;
+          el.textContent = String(n);
+          const btn = el.closest('[data-proj-filter]');
+          if (btn) btn.classList.toggle('hidden', n === 0);
         });
         const escH = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         empty.classList.toggle('hidden', filtered.length > 0);
@@ -1694,7 +1579,7 @@
               if (existing) {
                 existing.url = r.html_url || existing.url;
                 existing.status = `Public · ★${r.stargazers_count || 0}`;
-              } else if (!r.fork) {
+              } else if (!r.fork && !r.private && !['the-jodingo', 'the-jodingo.github.io'].includes(r.name)) {
                 portfolioProjects.push({
                   id: 'gh-' + r.name,
                   cat: (r.language || '').toLowerCase().includes('hcl') ? 'aws' : /jenkins/i.test((r.name || '') + ' ' + (r.description || '')) ? 'jenkins' : 'docker',
@@ -1712,11 +1597,11 @@
           }
 
           renderProjects();
-          statusEl.textContent = `Synced ${publicCount} public GitHub repo(s) (${added} newly added). Private portfolio repos remain visible from your verified index.`;
+          statusEl.textContent = `Synced ${publicCount} public GitHub repo(s) (${added} newly added).`;
           labelEl.textContent = 'Synced ✓';
           showToast('GitHub sync complete');
         } catch (err) {
-          statusEl.textContent = 'Could not reach api.github.com (network or rate limit). Showing your ' + portfolioProjects.length + ' verified local portfolio entries.';
+          statusEl.textContent = 'Could not reach api.github.com (network or rate limit). Showing ' + portfolioProjects.length + ' public repositories.';
           labelEl.textContent = 'Sync Live GitHub';
           showToast('Using verified portfolio catalog');
         }
