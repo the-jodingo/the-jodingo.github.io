@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TJ-ODINGO — Joash Odingo | Cloud &amp; DevOps Engineer</title>
+  <meta name="description" content="Joash Odingo (TJ-ODINGO): Cloud &amp; DevOps engineer. Terraform on AWS, Docker, Kubernetes/EKS, Jenkins, Argo CD GitOps, Prometheus and Grafana." />
+  <meta name="theme-color" content="#ECECE9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#ECECE9',
+              light: '#F2F2F0',
+              deep: '#E0E0DC',
+              ink: '#141414',
+              muted: '#525252',
+              subtle: '#6E6E6A',
+              crimson: '#8B1E1E',
+              ember: '#FF6A1A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-a: #F2F2F0;
+      --bg-b: #E8E8E6;
+      --bg-c: #DFDFDC;
+      --ink: #141414;
+      --muted: #525252;
+      --line: rgba(20, 20, 20, 0.14);
+      --line-strong: rgba(20, 20, 20, 0.85);
+      --crimson: #8B1E1E;
+      --ember: #FF6A1A;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: auto;
+      background: var(--bg-b);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 68% 42%, rgba(255, 255, 255, 0.65) 0%, rgba(242, 242, 240, 0.25) 38%, rgba(226, 226, 222, 0.0) 72%),
+        radial-gradient(circle at 18% 82%, rgba(212, 212, 207, 0.55) 0%, rgba(232, 232, 230, 0.0) 56%),
+        linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 48%, var(--bg-c) 100%);
+      min-height: 100svh;
+    }
+
+    /* Darker, clearly visible studio portrait backdrop */
+    .studio-portrait-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .studio-portrait-bg img {
+      height: 104svh;
+      width: auto;
+      max-width: none;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.36;
+      filter: grayscale(58%) contrast(1.20) brightness(0.90);
+      transform: translateX(2%);
+      mask-image: radial-gradient(ellipse 68% 82% at 52% 46%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 52%, rgba(0,0,0,0) 92%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 82% at 52% 46%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 52%, rgba(0,0,0,0) 92%);
+      transition: opacity 0.5s ease;
+    }
+
+    @media (max-width: 1023px) {
+      .studio-portrait-bg {
+        justify-content: center;
+        align-items: flex-start;
+      }
+      .studio-portrait-bg img {
+        height: 64svh;
+        opacity: 0.30;
+        filter: grayscale(58%) contrast(1.20) brightness(0.90);
+        transform: translateY(0%);
+        mask-image: radial-gradient(ellipse 80% 82% at 50% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 55%, rgba(0,0,0,0) 92%);
+        -webkit-mask-image: radial-gradient(ellipse 80% 82% at 50% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 55%, rgba(0,0,0,0) 92%);
+      }
+    }
+
+    .studio-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(ellipse at 52% 48%, transparent 48%, rgba(20, 20, 20, 0.09) 100%);
+    }
+
+    .studio-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.026;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    #webgl-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100svh;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .editorial-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    .navbar {
+      height: 52px;
+      background: rgba(242, 242, 240, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(20, 20, 20, 0.09);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(242, 242, 240, 0.92);
+      border-bottom-color: rgba(20, 20, 20, 0.14);
+    }
+
+    .nav-link {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      transition: color 0.2s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1px;
+      background: var(--ink);
+    }
+
+    .hero-headline {
+      font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .hero-copy {
+      font-size: clamp(14px, 1.05vw, 15.5px);
+      line-height: 1.62;
+      max-width: 42ch;
+      color: #2B2B29;
+      font-weight: 400;
+    }
+
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      background: rgba(242, 242, 240, 0.82);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .spec-pill:hover,
+    .spec-pill.is-active {
+      background: var(--ink);
+      color: #F4F4F2;
+      border-color: var(--ink);
+    }
+
+    .spec-pill.secondary {
+      border-color: rgba(20, 20, 20, 0.28);
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .spec-pill.secondary:hover {
+      border-color: var(--ink);
+      background: rgba(20, 20, 20, 0.08);
+      color: var(--ink);
+    }
+
+    .ember-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--ember);
+      box-shadow: 0 0 8px rgba(255, 106, 26, 0.85);
+      display: inline-block;
+    }
+
+    @keyframes emberPulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 7px rgba(255, 106, 26, 0.85); }
+      50% { opacity: 0.45; box-shadow: 0 0 14px rgba(255, 106, 26, 0.95); }
+    }
+
+    .ember-pulse { animation: emberPulse 2.8s ease-in-out infinite; }
+
+    .studio-panel {
+      background: rgba(242, 242, 240, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(20, 20, 20, 0.14);
+    }
+
+    .hairline {
+      height: 1px;
+      background: rgba(20, 20, 20, 0.13);
+    }
+
+    .hud-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid rgba(20, 20, 20, 0.22);
+      background: rgba(242, 242, 240, 0.84);
+      backdrop-filter: blur(8px);
+      color: var(--muted);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .hud-btn:hover { color: var(--ink); border-color: var(--ink); }
+    .hud-btn.active { background: var(--ink); color: #F4F4F2; border-color: var(--ink); }
+
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      background: rgba(20, 20, 20, 0.32);
+      backdrop-filter: blur(4px);
+    }
+
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #F2F2F0;
+      border-left: 1px solid rgba(20, 20, 20, 0.16);
+    }
+
+    .drawer-backdrop.open .drawer-panel { transform: translateX(0); }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      background: rgba(20, 20, 20, 0.38);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 95;
+      background: #141414;
+      color: #F2F2F0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 0.6rem 1rem;
+      border: 1px solid rgba(255, 106, 26, 0.45);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 52px;
+      left: 0;
+      height: 1.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ink) 0%, var(--crimson) 68%, var(--ember) 100%);
+      z-index: 41;
+      pointer-events: none;
+    }
+
+    .milestone-section {
+      min-height: 88svh;
+      display: flex;
+      align-items: center;
+    }
+
+    @media (max-width: 1023px) {
+      .milestone-section {
+        min-height: auto;
+        padding-top: 4.5rem;
+        padding-bottom: 4.5rem;
+      }
+      .mobile-canvas-pad { padding-top: 38svh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ember-pulse { animation: none; }
+      * { scroll-behavior: auto !important; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #E8E8E6; }
+    ::-webkit-scrollbar-thumb { background: rgba(20, 20, 20, 0.24); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(20, 20, 20, 0.45); }
+
+    /* ===== Delivery Stack ===== */
+    .stack-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--line-strong); background: rgba(242,242,240,0.86); backdrop-filter: blur(6px); }
+    .stack-tab { position: relative; padding: 12px 12px 11px; text-align: left; border-right: 1px solid var(--line); cursor: pointer; transition: background .2s ease, color .2s ease; }
+    .stack-tab:last-child { border-right: 0; }
+    .stack-tab .st-idx { font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: var(--muted); }
+    .stack-tab .st-name { display: block; margin-top: 4px; font: 600 12.5px 'Inter', sans-serif; letter-spacing: -0.01em; color: var(--ink); }
+    .stack-tab .st-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent, var(--ember)); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+    .stack-tab:hover { background: rgba(255,255,255,0.55); }
+    .stack-tab[aria-selected="true"] { background: var(--ink); }
+    .stack-tab[aria-selected="true"] .st-name { color: #F4F4F2; }
+    .stack-tab[aria-selected="true"] .st-idx { color: rgba(244,244,242,0.6); }
+    .stack-tab[aria-selected="true"] .st-bar { transform: scaleX(1); }
+    .stack-tab:focus-visible { outline: 2px solid var(--ember); outline-offset: -2px; }
+    @media (max-width: 767px) {
+      .stack-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stack-tab:nth-child(3) { border-right: 0; }
+      .stack-tab:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+    }
+
+    .stack-panel[hidden] { display: none; }
+    .stack-panel { animation: stackIn .35s ease both; }
+    @keyframes stackIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .stack-panel { animation: none; } }
+
+    .accent-dot { display: inline-block; width: 7px; height: 7px; background: var(--accent, var(--ember)); }
+    .fact-row { display: grid; grid-template-columns: 128px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12.5px; }
+    .fact-row dt { font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .07em; text-transform: uppercase; color: #6E6E6A; padding-top: 2px; }
+    .fact-row dd { margin: 0; color: var(--ink); font-weight: 500; }
+    .src-link { font: 500 10.5px 'JetBrains Mono', monospace; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .src-link:hover { color: var(--ember); }
+
+    /* dark console surface */
+    .console { background: #141414; color: #E9E9E6; border: 1px solid #141414; box-shadow: 0 24px 60px -30px rgba(0,0,0,.55); min-width: 0; }
+    .console-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,.09); font: 500 10.5px 'JetBrains Mono', monospace; letter-spacing: .05em; color: rgba(233,233,230,.62); }
+    .console-head .ch-title { color: #F4F4F2; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .console-body { padding: 14px; font: 400 11.5px/1.6 'JetBrains Mono', monospace; }
+    .c-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid rgba(255,255,255,.24); color: #F4F4F2; font: 500 10.5px 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; background: transparent; transition: all .2s; }
+    .c-btn:hover { border-color: #F4F4F2; }
+    .c-btn.primary { background: var(--accent, var(--ember)); border-color: var(--accent, var(--ember)); color: #141414; }
+    .c-btn.primary:hover { filter: brightness(1.08); }
+    .c-btn[disabled] { opacity: .45; cursor: not-allowed; }
+    .c-chip { display: inline-block; padding: 1px 6px; border: 1px solid rgba(255,255,255,.2); font-size: 10px; color: rgba(233,233,230,.8); }
+    .c-muted { color: rgba(233,233,230,.5); }
+    .c-ok { color: #7BD88F; } .c-warn { color: #FFC857; } .c-bad { color: #FF6B5A; } .c-acc { color: var(--accent, var(--ember)); }
+    .c-line { border-top: 1px solid rgba(255,255,255,.08); }
+    .code-view { max-height: 300px; overflow: auto; margin: 0; padding: 14px; font: 400 11px/1.6 'JetBrains Mono', monospace; color: #D9D9D5; white-space: pre; background: #0E0E0E; border-top: 1px solid rgba(255,255,255,.08); }
+    .code-view .k { color: var(--accent, #FF6A1A); } .code-view .c { color: #77776F; } .code-view .s { color: #A8D8A0; }
+    .sim-note { font: 500 9.5px 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(233,233,230,.42); }
+
+    /* docker layers */
+    .layer { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; border: 1px solid rgba(255,255,255,.1); margin-top: -1px; cursor: pointer; transition: background .2s; }
+    .layer:hover, .layer.is-on { background: rgba(255,255,255,.06); }
+    .layer.is-on { border-color: var(--accent); position: relative; z-index: 1; }
+    .layer .ln { color: rgba(233,233,230,.4); font-size: 10px; }
+    .variant-card { border: 1px solid rgba(255,255,255,.14); padding: 10px; cursor: pointer; transition: border-color .2s, background .2s; text-align: left; width: 100%; }
+    .variant-card.is-on { border-color: var(--accent); background: rgba(255,255,255,.05); }
+
+    /* k8s pods */
+    .pod-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+    .pod { height: 54px; border: 1px dashed rgba(255,255,255,.16); display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 9.5px; color: rgba(233,233,230,.35); transition: all .35s ease; }
+    .pod.on { border: 1px solid var(--accent); color: #F4F4F2; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+    .pod.pending { border: 1px solid #FFC857; color: #FFC857; }
+    .pod.term { border: 1px solid #FF6B5A; color: #FF6B5A; opacity: .6; }
+    input[type=range].c-range { width: 100%; accent-color: var(--accent, #FF6A1A); }
+    .seg { display: inline-flex; border: 1px solid rgba(255,255,255,.24); }
+    .seg button { padding: 4px 9px; font: 500 10.5px 'JetBrains Mono', monospace; color: rgba(233,233,230,.7); cursor: pointer; }
+    .seg button.is-on { background: #F4F4F2; color: #141414; }
+
+    /* jenkins */
+    .stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border: 1px solid rgba(255,255,255,.12); }
+    .stage { padding: 10px 8px; border-right: 1px solid rgba(255,255,255,.12); min-height: 86px; display: flex; flex-direction: column; justify-content: space-between; transition: background .3s; }
+    .stage:last-child { border-right: 0; }
+    .stage .sn { font-size: 10.5px; color: #F4F4F2; line-height: 1.3; }
+    .stage .ss { font-size: 9.5px; letter-spacing: .05em; text-transform: uppercase; color: rgba(233,233,230,.4); }
+    .stage.running { background: rgba(255, 200, 87, .12); } .stage.running .ss { color: #FFC857; }
+    .stage.ok { background: rgba(123, 216, 143, .10); } .stage.ok .ss { color: #7BD88F; }
+    .stage.fail { background: rgba(255, 107, 90, .14); } .stage.fail .ss { color: #FF6B5A; }
+    .stage.skip .ss { color: rgba(233,233,230,.3); } .stage.skip .sn { color: rgba(233,233,230,.35); text-decoration: line-through; }
+    .log { height: 180px; overflow: auto; padding: 10px 12px; background: #0E0E0E; font: 400 10.5px/1.65 'JetBrains Mono', monospace; color: #CFCFCB; white-space: pre-wrap; word-break: break-all; }
+    @media (max-width: 767px) { .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stage:nth-child(3) { border-right: 0; } .stage:nth-child(-n+3) { border-bottom: 1px solid rgba(255,255,255,.12); } }
+
+    /* argo tree */
+    .tree { position: relative; }
+    .tnode { display: flex; align-items: center; gap: 8px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.14); background: #1B1B1B; font-size: 10.5px; min-width: 0; }
+    .tnode .kind { font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: rgba(233,233,230,.45); width: 92px; flex-shrink: 0; }
+    .tnode .nm { color: #F4F4F2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+    .hs { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: #7BD88F; transition: background .3s; }
+    .hs.prog { background: #FFC857; animation: blink 0.9s infinite; } .hs.bad { background: #FF6B5A; } .hs.oos { background: #FFC857; }
+    @keyframes blink { 50% { opacity: .3; } }
+    .tchildren { margin-left: 18px; padding-left: 12px; border-left: 1px solid rgba(255,255,255,.14); display: grid; gap: 5px; margin-top: 5px; }
+
+    /* prom */
+    .p-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    .p-table th { text-align: left; font-weight: 500; color: rgba(233,233,230,.45); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; padding: 5px 6px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .p-table td { padding: 6px; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+    .state-pill { font-size: 9.5px; padding: 1px 6px; text-transform: uppercase; letter-spacing: .05em; border: 1px solid currentColor; white-space: nowrap; }
+    .promql { width: 100%; background: #0E0E0E; border: 1px solid rgba(255,255,255,.16); color: #F4F4F2; padding: 7px 9px; font: 400 11px 'JetBrains Mono', monospace; }
+
+    /* grafana */
+    .g-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 639px) { .g-grid { grid-template-columns: 1fr; } }
+    .g-panel { background: #181818; border: 1px solid rgba(255,255,255,.09); padding: 8px 10px 6px; min-width: 0; }
+    .g-panel .gt { font: 500 10.5px 'Inter', sans-serif; color: #E9E9E6; display: flex; justify-content: space-between; gap: 6px; }
+    .g-panel .gv { font: 600 18px 'Inter', sans-serif; letter-spacing: -0.02em; color: #F4F4F2; }
+    .g-panel svg { display: block; width: 100%; height: 74px; }
+    .g-legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 9.5px; color: rgba(233,233,230,.6); }
+    .g-legend i { display: inline-block; width: 8px; height: 2px; margin-right: 4px; vertical-align: middle; }
+
+    /* flow strip */
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 500 10.5px 'JetBrains Mono', monospace; }
+    .flow .fs { padding: 4px 8px; border: 1px solid var(--line-strong); background: rgba(242,242,240,.85); cursor: pointer; transition: all .2s; }
+    .flow .fs.is-on { background: var(--ink); color: #F4F4F2; }
+    .flow .fa { color: #6E6E6A; }
+    .stack-panel > * { min-width: 0; }
+    .p-table { display: block; overflow-x: auto; white-space: nowrap; }
+    .p-table td.c-muted { white-space: normal; min-width: 150px; }
+    .log { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .fact-row dd { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 420px) { .fact-row { grid-template-columns: 96px 1fr; } }
+    /* ===== end Delivery Stack ===== */
+  </style>
+</head>
+<body class="text-studio-ink antialiased selection:bg-[#141414] selection:text-[#F2F2F0]">
+  <!-- Darker Feathered Studio Portrait Backdrop -->
+  <div class="studio-portrait-bg" aria-hidden="true">
+    <img src="assets/portrait.jpg" alt="" />
+  </div>
+
+  <!-- Studio Vignette & Grain -->
+  <div class="studio-vignette" aria-hidden="true"></div>
+  <div class="studio-grain" aria-hidden="true"></div>
+
+  <!-- Real-time 3D WebGL stage -->
+  <canvas id="webgl-stage" aria-label="Interactive 3D infrastructure monolith representing Joash Odingo's Cloud & DevOps portfolio"></canvas>
+  <div id="webgl-fallback" class="hidden fixed inset-0 z-[3] flex items-center justify-center pointer-events-none">
+    <div class="w-64 h-80 border border-black/15 bg-white/40 backdrop-blur-sm flex items-center justify-center text-xs font-mono text-studio-muted">
+      [ 3D VIEWPORT UNAVAILABLE ]
+    </div>
+  </div>
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="navbar fixed top-0 inset-x-0 z-40">
+    <div class="w-full h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+      <a href="#overview" class="flex items-center gap-2.5" aria-label="TJ-ODINGO Home">
+        <span class="ember-dot ember-pulse" aria-hidden="true"></span>
+        <span class="font-semibold text-[12px] sm:text-[13px] tracking-[0.14em] uppercase text-studio-ink">TJ-ODINGO</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
+        <a href="#overview" class="nav-link active" data-section="overview">Overview</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#stack" class="nav-link" data-section="stack">Delivery Stack</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://github.com/the-jodingo" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-studio-muted hover:text-studio-ink transition-colors">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button id="btn-open-drawer-nav" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 border border-studio-ink/80 text-[11px] font-mono tracking-[0.06em] uppercase hover:bg-studio-ink hover:text-[#F2F2F0] transition-colors cursor-pointer">
+          <span>Contact</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button id="btn-mobile-menu" class="md:hidden p-1.5 border border-studio-ink/25 text-studio-ink cursor-pointer" aria-label="Toggle Menu" aria-expanded="false">
+          <svg id="icon-menu-open" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="3" y1="8" x2="21" y2="8" />
+            <line x1="3" y1="16" x2="21" y2="16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="5" y1="5" x2="19" y2="19" />
+            <line x1="19" y1="5" x2="5" y2="19" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-[#F2F2F0]/95 backdrop-blur-md border-b border-black/10 px-5 py-4">
+      <div class="flex flex-col gap-3">
+        <a href="#overview" class="nav-link py-1 active" data-section="overview">Overview</a>
+        <a href="#experience" class="nav-link py-1" data-section="experience">Experience</a>
+        <a href="#projects" class="nav-link py-1" data-section="projects">Projects</a>
+        <a href="#stack" class="nav-link py-1" data-section="stack">Delivery Stack</a>
+        <a href="#skills" class="nav-link py-1" data-section="skills">Skills</a>
+        <div class="pt-2 border-t border-black/10 flex gap-2">
+          <a href="https://github.com/the-jodingo" target="_blank" rel="noopener noreferrer" class="spec-pill secondary flex-1 justify-center">GitHub ↗</a>
+          <button id="btn-open-drawer-mobile" class="spec-pill flex-1 justify-center">Contact ↗</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="editorial-layer">
+    <!-- SECTION 1: HERO / OVERVIEW -->
+    <section id="overview" class="min-h-[100svh] w-full flex flex-col justify-between px-5 sm:px-8 lg:px-12 pt-20 pb-8 lg:pt-24 lg:pb-10">
+      <div class="flex items-center justify-between text-[11px] font-mono tracking-[0.06em] uppercase text-studio-subtle">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-studio-ink font-medium">Joash Odingo</span>
+          <span class="opacity-40">/</span>
+          <span>Tulsa, OK</span>
+          <span class="hidden sm:inline opacity-40">/</span>
+          <span class="hidden sm:inline">US Citizen · Remote US</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-2">
+          <span id="motion-status-label">LIVE 3D</span>
+          <span class="opacity-40">·</span>
+          <span class="tabular-nums" id="scroll-pct">00%</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 my-auto mobile-canvas-pad lg:pt-0">
+        <div class="lg:col-span-5 xl:col-span-5 z-10">
+          <div class="inline-flex items-center gap-2 mb-5 px-2.5 py-1 border border-black/20 bg-[#F2F2F0]/85 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 bg-studio-crimson inline-block"></span>
+            <span class="font-mono text-[10.5px] tracking-[0.08em] uppercase text-studio-ink">Cloud &amp; DevOps Engineer</span>
+          </div>
+
+          <h1 class="hero-headline font-mono tracking-tight mb-5 select-text">
+            ~ sudo su -
+          </h1>
+
+          <p class="hero-copy mb-7 bg-[#F2F2F0]/50 lg:bg-transparent backdrop-blur-[2px] lg:backdrop-blur-none p-2 lg:p-0 -mx-2 lg:mx-0">
+            I turn 6+ years of 24/7 high-availability operations discipline into automated, resilient cloud infrastructure. Building modular Terraform stacks, hardened Docker containers, Kubernetes deployments, and CI/CD pipelines across AWS and Linux.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btn-jump-projects" class="spec-pill">
+              <span>Projects (<span data-proj-total>16</span>)</span>
+              <span aria-hidden="true">↓</span>
+            </button>
+            <button id="btn-toggle-explode" class="spec-pill secondary" aria-pressed="false">
+              <span class="ember-dot" style="width:5px;height:5px;"></span>
+              <span id="explode-btn-label">Exploded Core</span>
+            </button>
+            <button id="btn-open-drawer-hero" class="spec-pill secondary">
+              <span>Contact / Profile</span>
+            </button>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-black/15 grid grid-cols-3 gap-4 max-w-[400px]">
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.08em] text-studio-subtle">Repositories</div>
+              <div class="text-[13px] font-semibold mt-0.5 text-studio-ink tabular-nums"><span data-proj-total>16</span> Projects</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.08em] text-studio-subtle">Incident Triage</div>
+              <div class="text-[13px] font-semibold mt-0.5 text-studio-crimson tabular-nums">&lt; 8 min avg</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.08em] text-studio-subtle">Safety / Ops</div>
+              <div class="text-[13px] font-semibold mt-0.5 text-studio-ink tabular-nums">0 Incidents</div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-4 text-[11.5px] font-mono">
+            <a href="https://github.com/the-jodingo" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-studio-ember transition-colors">github.com/the-jodingo ↗</a>
+            <a href="https://www.linkedin.com/in/the-jodingo" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-studio-ember transition-colors">linkedin.com/in/the-jodingo ↗</a>
+            <a href="mailto:tjodingo@gmail.com" class="underline underline-offset-4 hover:text-studio-ember transition-colors">tjodingo@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="hidden lg:block lg:col-span-7 xl:col-span-7 h-[58svh]" aria-hidden="true"></div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] font-mono tracking-[0.05em] uppercase text-studio-subtle">
+        <a href="#experience" class="inline-flex items-center gap-2 hover:text-studio-ink transition-colors">
+          <span>Scroll to inspect experience</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <div class="hidden sm:block text-[10.5px]">Move pointer to tilt assembly</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: EXPERIENCE & OPERATIONAL DISCIPLINE -->
+    <section id="experience" class="milestone-section w-full px-5 sm:px-8 lg:px-12">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+        <div class="hidden lg:block lg:col-span-5 xl:col-span-6 h-[48svh]" aria-hidden="true"></div>
+
+        <div class="lg:col-span-7 xl:col-span-6">
+          <div class="studio-panel p-6 sm:p-8 lg:p-10">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-[11px] tracking-[0.08em] uppercase text-studio-subtle">01 / Operational Background</span>
+              <span class="font-mono text-[10.5px] text-studio-crimson tracking-[0.06em] uppercase">2018 – Present</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.03em] leading-[1.12] mb-2">
+              Operator-grade reliability, translated to cloud.
+            </h2>
+            <p class="font-mono text-[11.5px] text-studio-muted mb-5">Process Operator · ProAmpac · Tulsa, OK (24/7 Regulated Manufacturing)</p>
+
+            <ul class="space-y-3 text-[14px] leading-[1.6] text-studio-muted font-light mb-7">
+              <li><strong class="font-medium text-studio-ink">Monitoring &amp; First Response:</strong> Tracked 20+ real-time process variables via PLC/DCS control systems; acted as first responder for line stoppages with <span class="text-studio-ink font-medium">&lt; 8 minute</span> average resolution and structured 3-shift handoffs.</li>
+              <li><strong class="font-medium text-studio-ink">Runbooks &amp; Documentation:</strong> Authored <span class="text-studio-ink font-medium">12 fault-scenario runbooks</span> adopted by the shift team and maintained digital turnover logbooks.</li>
+              <li><strong class="font-medium text-studio-ink">Reliability &amp; RCA:</strong> Participated in 5 Whys / fishbone root-cause analyses, cutting unplanned downtime <span class="text-studio-ink font-medium">15%</span> and changeover time <span class="text-studio-ink font-medium">22%</span>.</li>
+              <li><strong class="font-medium text-studio-ink">Compliance &amp; Safety:</strong> OSHA 30-hour certified, LOTO authorized, FDA/GMP awareness — <span class="text-studio-ink font-medium">zero recordable incidents</span> in 6 years.</li>
+            </ul>
+
+            <div class="hairline mb-5"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[12.5px]">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-studio-subtle mb-1">Education</div>
+                <div class="font-medium text-studio-ink">Diploma, Electrical &amp; Electronics Engineering (2017)</div>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-studio-subtle mb-1">Certifications (In Progress)</div>
+                <div class="font-medium text-studio-ink">AWS Solutions Architect (Q4 2026) · DevOps Pro (Q1 2027)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GITHUB REPOSITORIES & PROJECTS SHOWCASE -->
+    <section id="projects" class="milestone-section w-full px-5 sm:px-8 lg:px-12 py-20">
+      <div class="w-full max-w-6xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="font-mono text-[11px] tracking-[0.08em] uppercase text-studio-subtle mb-2">02 / GitHub Repositories &amp; Lab Builds</div>
+            <h2 class="text-2xl sm:text-4xl font-medium tracking-[-0.035em] leading-[1.08]">
+              Engineering projects &amp; verified repos.
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-sync-github" class="spec-pill secondary">
+              <span class="ember-dot" style="width:5px;height:5px;"></span>
+              <span id="sync-label">Sync Live GitHub</span>
+            </button>
+            <a href="https://github.com/the-jodingo?tab=repositories" target="_blank" rel="noopener noreferrer" class="spec-pill">
+              <span>All Repos ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Search + Category Filters -->
+        <div class="studio-panel p-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Portfolio Projects">
+            <button class="spec-pill is-active" data-proj-filter="all">All (<span id="count-all">16</span>)</button>
+            <button class="spec-pill secondary" data-proj-filter="aws">AWS / Terraform (<span data-count="aws"></span>)</button>
+            <button class="spec-pill secondary" data-proj-filter="docker">Docker (<span data-count="docker"></span>)</button>
+            <button class="spec-pill secondary" data-proj-filter="k8s">Kubernetes (<span data-count="k8s"></span>)</button>
+            <button class="spec-pill secondary" data-proj-filter="jenkins">Jenkins (<span data-count="jenkins"></span>)</button>
+            <button class="spec-pill secondary" data-proj-filter="gitops">Argo CD (<span data-count="gitops"></span>)</button>
+            <button class="spec-pill secondary" data-proj-filter="obs">Prometheus / Grafana (<span data-count="obs"></span>)</button>
+            <button class="spec-pill secondary" data-proj-filter="ansible">Ansible (<span data-count="ansible"></span>)</button>
+          </div>
+
+          <div class="relative w-full lg:w-72">
+            <input id="proj-search" type="search" placeholder="Search repo, tool, or command..." aria-label="Search projects"
+              class="w-full px-3 py-2 bg-white/80 border border-black/20 font-mono text-[11.5px] placeholder:text-black/40 focus:border-studio-ink" />
+          </div>
+        </div>
+
+        <div id="sync-status" class="hidden mb-4 px-3 py-2 border border-black/15 bg-[#F2F2F0]/90 font-mono text-[11px] text-studio-muted"></div>
+
+        <!-- Dynamic Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="projects-empty" class="hidden studio-panel p-8 text-center font-mono text-[12px] text-studio-muted">
+          No projects match your current filter/search.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3B: DELIVERY STACK (Docker / Kubernetes / Jenkins / Argo CD / Prometheus / Grafana) -->
+    <section id="stack" class="milestone-section w-full px-5 sm:px-8 lg:px-12 py-20" style="--accent:#1D63ED">
+      <div class="w-full max-w-6xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-3 studio-panel p-5 sm:p-6">
+          <div>
+            <div class="font-mono text-[11px] tracking-[0.08em] uppercase text-studio-subtle mb-2">03 / Delivery Stack · infra-platform-project</div>
+            <h2 class="text-2xl sm:text-4xl font-medium tracking-[-0.035em] leading-[1.08] max-w-3xl">
+              One commit, six tools: build, ship, sync, watch.
+            </h2>
+            <p class="mt-3 max-w-2xl text-[14px] leading-[1.6] text-studio-muted font-light">
+              Every panel below is wired to a real file in <a class="src-link" href="https://github.com/the-jodingo/infra-platform-project" target="_blank" rel="noopener noreferrer">the-jodingo/infra-platform-project</a>. The consoles are interactive simulations so you can see how the pieces behave together; the config they show is the config in the repo.
+            </p>
+          </div>
+          <a href="https://github.com/the-jodingo/infra-platform-project" target="_blank" rel="noopener noreferrer" class="spec-pill shrink-0"><span>Open Repo ↗</span></a>
+        </div>
+
+        <!-- release flow -->
+        <div class="studio-panel p-3 mb-3 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+          <div class="flow" id="stack-flow" aria-label="Release flow">
+            <span class="fa">git push</span><span class="fa">→</span>
+            <button class="fs" data-flow="jenkins">Jenkins</button><span class="fa">→</span>
+            <button class="fs" data-flow="docker">Docker image</button><span class="fa">→</span>
+            <span class="fa">ECR</span><span class="fa">→</span>
+            <button class="fs" data-flow="argocd">Argo CD</button><span class="fa">→</span>
+            <button class="fs" data-flow="k8s">EKS</button><span class="fa">→</span>
+            <button class="fs" data-flow="prometheus">Prometheus</button><span class="fa">→</span>
+            <button class="fs" data-flow="grafana">Grafana</button>
+          </div>
+          <button id="btn-stack-tour" class="spec-pill secondary shrink-0"><span class="accent-dot"></span><span id="stack-tour-label">Play release tour</span></button>
+        </div>
+
+        <div class="stack-tabs mb-4" role="tablist" aria-label="Delivery stack variants">
+          <button class="stack-tab" role="tab" id="tab-docker" aria-controls="panel-docker" aria-selected="true" data-stack="docker"><span class="st-idx">01</span><span class="st-name">Docker Images</span><span class="st-bar"></span></button>
+          <button class="stack-tab" role="tab" id="tab-k8s" aria-controls="panel-k8s" aria-selected="false" tabindex="-1" data-stack="k8s"><span class="st-idx">02</span><span class="st-name">Kubernetes</span><span class="st-bar"></span></button>
+          <button class="stack-tab" role="tab" id="tab-jenkins" aria-controls="panel-jenkins" aria-selected="false" tabindex="-1" data-stack="jenkins"><span class="st-idx">03</span><span class="st-name">Jenkins</span><span class="st-bar"></span></button>
+          <button class="stack-tab" role="tab" id="tab-argocd" aria-controls="panel-argocd" aria-selected="false" tabindex="-1" data-stack="argocd"><span class="st-idx">04</span><span class="st-name">Argo CD</span><span class="st-bar"></span></button>
+          <button class="stack-tab" role="tab" id="tab-prometheus" aria-controls="panel-prometheus" aria-selected="false" tabindex="-1" data-stack="prometheus"><span class="st-idx">05</span><span class="st-name">Prometheus</span><span class="st-bar"></span></button>
+          <button class="stack-tab" role="tab" id="tab-grafana" aria-controls="panel-grafana" aria-selected="false" tabindex="-1" data-stack="grafana"><span class="st-idx">06</span><span class="st-name">Grafana</span><span class="st-bar"></span></button>
+        </div>
+
+        <!-- ============ 01 DOCKER ============ -->
+        <div class="stack-panel grid grid-cols-1 lg:grid-cols-12 gap-4" role="tabpanel" id="panel-docker" aria-labelledby="tab-docker">
+          <div class="lg:col-span-5 studio-panel p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="accent-dot"></span><span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-studio-crimson">01 / Container Image</span></div>
+            <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.03em] leading-tight mb-3">Small, non-root, scanned before it ships.</h3>
+            <p class="text-[13.5px] leading-relaxed text-studio-muted font-light mb-4">The service image is built on <span class="font-mono text-[12px] text-studio-ink">python:3.12-slim</span> with standard-library code only, a numeric non-root user so Kubernetes can enforce <span class="font-mono text-[12px] text-studio-ink">runAsNonRoot</span>, and a built-in healthcheck. Trivy blocks any fixable HIGH/CRITICAL CVE.</p>
+            <dl>
+              <div class="fact-row"><dt>Base</dt><dd>python:3.12-slim + Debian security upgrades</dd></div>
+              <div class="fact-row"><dt>User</dt><dd>UID/GID 10001, nologin shell</dd></div>
+              <div class="fact-row"><dt>Health</dt><dd>HEALTHCHECK → GET /health every 30s</dd></div>
+              <div class="fact-row"><dt>Gate</dt><dd>Trivy · HIGH,CRITICAL · --ignore-unfixed</dd></div>
+              <div class="fact-row"><dt>Registry</dt><dd>Amazon ECR (Terraform-managed, KMS)</dd></div>
+            </dl>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/Dockerfile">Dockerfile ↗</a>
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/docker-compose.yml">docker-compose.yml ↗</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7 console">
+            <div class="console-head"><span class="ch-title">docker image inspect · infra-platform</span><span class="sim-note">interactive</span></div>
+            <div class="console-body">
+              <div class="c-muted mb-2">Image variants</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4" id="docker-variants">
+                <button class="variant-card is-on" data-variant="local"><div class="text-[#F4F4F2]">infra-platform:dev</div><div class="c-muted text-[10px] mt-1">docker compose · local</div></button>
+                <button class="variant-card" data-variant="kind"><div class="text-[#F4F4F2]">infra-platform:kind</div><div class="c-muted text-[10px] mt-1">kind load · values-kind</div></button>
+                <button class="variant-card" data-variant="ecr"><div class="text-[#F4F4F2] truncate">ecr/…:&lt;build&gt;-&lt;sha&gt;</div><div class="c-muted text-[10px] mt-1">Jenkins release · EKS</div></button>
+              </div>
+              <div id="docker-variant-cmd" class="mb-4 p-2.5 bg-[#0E0E0E] border border-white/10 text-[11px] break-all whitespace-pre-wrap"></div>
+              <div class="c-muted mb-2 flex justify-between"><span>Layers (click to inspect)</span><span id="docker-checks" class="c-ok"></span></div>
+              <div id="docker-layers"></div>
+              <div id="docker-layer-note" class="mt-3 text-[11px] text-[#CFCFCB] min-h-[36px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ 02 KUBERNETES ============ -->
+        <div class="stack-panel grid grid-cols-1 lg:grid-cols-12 gap-4" role="tabpanel" id="panel-k8s" aria-labelledby="tab-k8s" hidden>
+          <div class="lg:col-span-5 studio-panel p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="accent-dot"></span><span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-studio-crimson">02 / Kubernetes · Helm</span></div>
+            <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.03em] leading-tight mb-3">One Helm chart, kind locally, EKS in AWS.</h3>
+            <p class="text-[13.5px] leading-relaxed text-studio-muted font-light mb-4">The chart ships a Deployment, Service, HorizontalPodAutoscaler, PodDisruptionBudget, ServiceMonitor and PrometheusRule. Environment differences live in <span class="font-mono text-[12px] text-studio-ink">values-kind.yaml</span> and <span class="font-mono text-[12px] text-studio-ink">values-eks.yaml</span>; the cluster itself is Terraform (VPC + EKS).</p>
+            <dl>
+              <div class="fact-row"><dt>Autoscaling</dt><dd>HPA v2 · 2–6 replicas · 60% CPU</dd></div>
+              <div class="fact-row"><dt>Disruption</dt><dd>PDB minAvailable: 1</dd></div>
+              <div class="fact-row"><dt>Resources</dt><dd>req 50m / 32Mi · limit 250m / 64Mi</dd></div>
+              <div class="fact-row"><dt>Shutdown</dt><dd>preStop sleep 10s · grace 30s</dd></div>
+              <div class="fact-row"><dt>Validation</dt><dd>helm lint · kubeconform in CI</dd></div>
+            </dl>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/tree/master/deploy/helm/infra-platform">helm chart ↗</a>
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/deploy/helm/infra-platform/templates/hpa.yaml">hpa.yaml ↗</a>
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/deploy/kind/kind-config.yaml">kind-config ↗</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7 console">
+            <div class="console-head"><span class="ch-title">kubectl get hpa,pods -n infra-platform</span><span class="sim-note">simulated load</span></div>
+            <div class="console-body">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="seg" id="k8s-env"><button data-env="kind" class="is-on">kind</button><button data-env="eks">EKS</button></div>
+                <button class="c-btn" id="k8s-evict">kubectl drain node (PDB test)</button>
+              </div>
+              <label class="flex items-center justify-between text-[10.5px] c-muted mb-1" for="k8s-load"><span>Average CPU utilisation</span><span><span id="k8s-load-val" class="text-[#F4F4F2]">35</span>% / target 60%</span></label>
+              <input id="k8s-load" type="range" min="5" max="100" value="35" class="c-range mb-4" />
+              <div class="pod-grid mb-4" id="k8s-pods"></div>
+              <table class="p-table mb-3">
+                <thead><tr><th>Name</th><th>Reference</th><th>Targets</th><th>Min</th><th>Max</th><th>Replicas</th></tr></thead>
+                <tbody><tr><td>infra-platform</td><td>Deployment/infra-platform</td><td id="k8s-targets">35%/60%</td><td>2</td><td>6</td><td id="k8s-replicas" class="c-acc">2</td></tr></tbody>
+              </table>
+              <div id="k8s-events" class="text-[10.5px] text-[#CFCFCB] min-h-[48px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ 03 JENKINS ============ -->
+        <div class="stack-panel grid grid-cols-1 lg:grid-cols-12 gap-4" role="tabpanel" id="panel-jenkins" aria-labelledby="tab-jenkins" hidden>
+          <div class="lg:col-span-5 studio-panel p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="accent-dot"></span><span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-studio-crimson">03 / Jenkins Pipeline</span></div>
+            <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.03em] leading-tight mb-3">CI that ends in a Git commit, not a kubectl.</h3>
+            <p class="text-[13.5px] leading-relaxed text-studio-muted font-light mb-4">The declarative Jenkinsfile lints, tests, checks Terraform with Checkov, builds and Trivy-scans the image. With <span class="font-mono text-[12px] text-studio-ink">RELEASE=true</span> it pushes to ECR and commits the new tag to <span class="font-mono text-[12px] text-studio-ink">values-eks.yaml</span>, and Argo CD does the deploy. Jenkins never holds cluster credentials.</p>
+            <dl>
+              <div class="fact-row"><dt>Tag</dt><dd>${BUILD_NUMBER}-${GIT_COMMIT:0:7}</dd></div>
+              <div class="fact-row"><dt>Credentials</dt><dd>aws-ecr-push · github-push (bound per stage)</dd></div>
+              <div class="fact-row"><dt>Guards</dt><dd>disableConcurrentBuilds · 30 min timeout</dd></div>
+              <div class="fact-row"><dt>Reports</dt><dd>JUnit test results · cleanWs</dd></div>
+            </dl>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/ci/Jenkinsfile">ci/Jenkinsfile ↗</a>
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/fleetops-dispatch">fleetops-dispatch ↗</a>
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/Liams_Bikes">Liams_Bikes ↗</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7 console">
+            <div class="console-head"><span class="ch-title">infra-platform · <span id="jk-build">#41</span></span><span class="sim-note">simulated run</span></div>
+            <div class="console-body">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <label class="flex items-center gap-2 text-[11px] cursor-pointer"><input type="checkbox" id="jk-release" checked style="accent-color: var(--accent)" /> RELEASE</label>
+                <label class="flex items-center gap-2 text-[11px] cursor-pointer"><input type="checkbox" id="jk-cve" style="accent-color: #FF6B5A" /> inject fixable CRITICAL CVE</label>
+                <button class="c-btn primary" id="jk-run">▶ Build with Parameters</button>
+              </div>
+              <div class="stages mb-3" id="jk-stages"></div>
+              <div class="log" id="jk-log" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ 04 ARGO CD ============ -->
+        <div class="stack-panel grid grid-cols-1 lg:grid-cols-12 gap-4" role="tabpanel" id="panel-argocd" aria-labelledby="tab-argocd" hidden>
+          <div class="lg:col-span-5 studio-panel p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="accent-dot"></span><span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-studio-crimson">04 / Argo CD · GitOps</span></div>
+            <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.03em] leading-tight mb-3">Git is the source of truth. Drift gets reverted.</h3>
+            <p class="text-[13.5px] leading-relaxed text-studio-muted font-light mb-4">An Argo CD <span class="font-mono text-[12px] text-studio-ink">Application</span> watches <span class="font-mono text-[12px] text-studio-ink">deploy/helm/infra-platform</span> on master. Automated sync with <span class="font-mono text-[12px] text-studio-ink">prune</span> and <span class="font-mono text-[12px] text-studio-ink">selfHeal</span> means a new tag rolls out on its own, and a manual change in the cluster is put back.</p>
+            <dl>
+              <div class="fact-row"><dt>Source</dt><dd>values.yaml + values-eks.yaml</dd></div>
+              <div class="fact-row"><dt>Destination</dt><dd>in-cluster · ns infra-platform</dd></div>
+              <div class="fact-row"><dt>Policy</dt><dd>automated · prune · selfHeal</dd></div>
+              <div class="fact-row"><dt>Rollback</dt><dd>git revert the tag commit</dd></div>
+            </dl>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/deploy/argocd/application.yaml">application.yaml ↗</a>
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/deploy/helm/infra-platform/values-eks.yaml">values-eks.yaml ↗</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7 console">
+            <div class="console-head"><span class="ch-title">argocd app get infra-platform</span><span class="sim-note">simulated cluster</span></div>
+            <div class="console-body">
+              <div class="flex flex-wrap items-center gap-2 mb-4">
+                <button class="c-btn primary" id="argo-commit">Jenkins commits new tag</button>
+                <button class="c-btn" id="argo-drift">kubectl scale --replicas=1</button>
+                <button class="c-btn" id="argo-yaml">View YAML</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2 mb-4 text-[10.5px]">
+                <div class="border border-white/10 p-2"><div class="c-muted text-[9.5px] uppercase tracking-[0.06em]">Sync</div><div id="argo-sync" class="c-ok mt-0.5">Synced</div></div>
+                <div class="border border-white/10 p-2"><div class="c-muted text-[9.5px] uppercase tracking-[0.06em]">Health</div><div id="argo-health" class="c-ok mt-0.5">Healthy</div></div>
+                <div class="border border-white/10 p-2 min-w-0"><div class="c-muted text-[9.5px] uppercase tracking-[0.06em]">Image tag</div><div id="argo-tag" class="mt-0.5 text-[#F4F4F2] truncate">41-9f3c2ab</div></div>
+              </div>
+              <div class="tree" id="argo-tree"></div>
+              <div id="argo-msg" class="mt-3 text-[10.5px] text-[#CFCFCB] min-h-[34px]"></div>
+            </div>
+            <pre class="code-view hidden" id="argo-code"></pre>
+          </div>
+        </div>
+
+        <!-- ============ 05 PROMETHEUS ============ -->
+        <div class="stack-panel grid grid-cols-1 lg:grid-cols-12 gap-4" role="tabpanel" id="panel-prometheus" aria-labelledby="tab-prometheus" hidden>
+          <div class="lg:col-span-5 studio-panel p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="accent-dot"></span><span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-studio-crimson">05 / Prometheus · Alerting</span></div>
+            <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.03em] leading-tight mb-3">Metrics from the app, alerts on symptoms.</h3>
+            <p class="text-[13.5px] leading-relaxed text-studio-muted font-light mb-4">The service exposes <span class="font-mono text-[12px] text-studio-ink">/metrics</span> by hand (a request counter and a latency histogram, no client library). kube-prometheus-stack scrapes it through a ServiceMonitor, and three PrometheusRule alerts cover availability, error rate and latency.</p>
+            <dl>
+              <div class="fact-row"><dt>Metrics</dt><dd>http_requests_total · http_request_duration_seconds</dd></div>
+              <div class="fact-row"><dt>Scrape</dt><dd>ServiceMonitor 15s (k8s) · static 10s (compose)</dd></div>
+              <div class="fact-row"><dt>Alerts</dt><dd>Down 1m · 5xx &gt; 5% 5m · p95 &gt; 500ms 10m</dd></div>
+            </dl>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/monitoring/alerts/rules.yml">alerts/rules.yml ↗</a>
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/deploy/helm/infra-platform/templates/servicemonitor.yaml">servicemonitor.yaml ↗</a>
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/app/sample-app/main.py">main.py ↗</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7 console">
+            <div class="console-head"><span class="ch-title">prometheus · /alerts</span><span class="sim-note">simulated series</span></div>
+            <div class="console-body">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="c-muted text-[10.5px] mr-1">Inject fault:</span>
+                <div class="seg" id="prom-fault"><button data-fault="none" class="is-on">none</button><button data-fault="errors">5xx burst</button><button data-fault="latency">slow</button><button data-fault="down">pod down</button></div>
+              </div>
+              <table class="p-table mb-4">
+                <thead><tr><th>Alert</th><th>Expr (short)</th><th>For</th><th>State</th></tr></thead>
+                <tbody id="prom-alerts"></tbody>
+              </table>
+              <div class="c-muted text-[10.5px] mb-1.5">PromQL</div>
+              <select class="promql mb-2" id="prom-query" aria-label="PromQL query"></select>
+              <div class="flex items-baseline justify-between mb-1"><span class="c-muted text-[10px]" id="prom-target">up{job="infra-platform"} · targets</span><span class="text-[#F4F4F2] text-[15px]" id="prom-value">–</span></div>
+              <svg id="prom-spark" viewBox="0 0 300 70" preserveAspectRatio="none" style="width:100%;height:70px;display:block"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ 06 GRAFANA ============ -->
+        <div class="stack-panel grid grid-cols-1 lg:grid-cols-12 gap-4 lg:items-start" role="tabpanel" id="panel-grafana" aria-labelledby="tab-grafana" hidden>
+          <div class="lg:col-span-4 studio-panel p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="accent-dot"></span><span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-studio-crimson">06 / Grafana · Dashboards</span></div>
+            <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.03em] leading-tight mb-3">Dashboards as code, provisioned on boot.</h3>
+            <p class="text-[13.5px] leading-relaxed text-studio-muted font-light mb-4">The <span class="font-mono text-[12px] text-studio-ink">infra-platform overview</span> dashboard is committed JSON. Grafana picks it up through file provisioning along with the Prometheus datasource, so a fresh stack comes up with the same four panels every time.</p>
+            <dl>
+              <div class="fact-row"><dt>Panels</dt><dd>RPS by path · 5xx ratio · p95 · status codes</dd></div>
+              <div class="fact-row"><dt>Provisioning</dt><dd>datasources/ + dashboards/ YAML</dd></div>
+            </dl>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/blob/master/monitoring/dashboards/overview.json">overview.json ↗</a>
+              <a class="src-link" target="_blank" rel="noopener noreferrer" href="https://github.com/the-jodingo/infra-platform-project/tree/master/monitoring/grafana/provisioning">provisioning ↗</a>
+            </div>
+          </div>
+          <div class="lg:col-span-8 console">
+            <div class="console-head"><span class="ch-title">Dashboards / infra-platform overview</span><span class="flex items-center gap-2"><span class="sim-note hidden sm:inline">simulated data</span><span class="seg" id="graf-range"><button data-range="15" class="is-on">15m</button><button data-range="60">1h</button></span><button class="c-btn" id="graf-pause" style="padding:3px 7px">❚❚</button></span></div>
+            <div class="console-body">
+              <div class="g-grid" id="graf-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TECHNICAL SKILLS & TOOLING -->
+    <section id="skills" class="milestone-section w-full px-5 sm:px-8 lg:px-12 pb-24">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 items-end gap-10">
+        <div class="lg:col-span-8 xl:col-span-7">
+          <div class="font-mono text-[11px] tracking-[0.08em] uppercase text-studio-subtle mb-3">04 / Technical Stack &amp; Tooling</div>
+          <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.035em] leading-[1.08] mb-7">
+            Production-ready tooling, documented end to end.
+          </h2>
+
+          <div class="studio-panel divide-y divide-black/10">
+            <div class="px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-studio-subtle">Cloud &amp; OS</span>
+              <span class="sm:col-span-2 text-[13.5px] font-medium">AWS (EC2, S3, VPC, IAM, CloudWatch, Lambda, RDS, Route 53, ECS Fargate, KMS, SSM, IMDSv2) · Linux (Ubuntu, RHEL)</span>
+            </div>
+            <div class="px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-studio-subtle">IaC &amp; Config</span>
+              <span class="sm:col-span-2 text-[13.5px] font-medium">Terraform (modules, S3 remote state, DynamoDB locking) · OpenTofu · Ansible (roles, deb822, hardening)</span>
+            </div>
+            <div class="px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-studio-subtle">Containers &amp; K8s</span>
+              <span class="sm:col-span-2 text-[13.5px] font-medium">Docker (multi-stage, non-root, read-only FS) · Docker Compose · Kubernetes (Deployments, StatefulSets, Ingress, HPA, RBAC, NetworkPolicy, PSA)</span>
+            </div>
+            <div class="px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-studio-subtle">CI/CD &amp; DevSecOps</span>
+              <span class="sm:col-span-2 text-[13.5px] font-medium">GitHub Actions (Buildx, GHCR, matrix) · Jenkins · Trivy · SonarQube · Checkov · tflint · hadolint · kubeconform</span>
+            </div>
+            <div class="px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-studio-subtle">Observability &amp; Code</span>
+              <span class="sm:col-span-2 text-[13.5px] font-medium">CloudWatch · Prometheus · Grafana · Loki · SNS Alerting · Python · Bash · SQL · YAML</span>
+            </div>
+            <div class="px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-1 items-center">
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-studio-subtle">3D Portfolio Rig</span>
+              <span class="sm:col-span-2 text-[13px] font-medium flex flex-wrap items-center gap-3">
+                <span>Procedural PBR Hardware Monolith</span>
+                <label class="font-mono text-[10.5px] uppercase tracking-[0.05em] px-2 py-0.5 border border-black/30 hover:bg-studio-ink hover:text-[#F2F2F0] transition-colors cursor-pointer">
+                  Load .GLB
+                  <input id="glb-file-input" type="file" accept=".glb,.gltf" class="hidden" />
+                </label>
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-2.5">
+            <button id="btn-open-drawer-footer" class="spec-pill">
+              <span>Get in Touch</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <a href="https://github.com/the-jodingo" target="_blank" rel="noopener noreferrer" class="spec-pill secondary">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/the-jodingo" target="_blank" rel="noopener noreferrer" class="spec-pill secondary">LinkedIn ↗</a>
+            <button id="btn-copy-footer-email" class="spec-pill secondary font-mono">tjodingo@gmail.com</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 xl:col-span-5 flex flex-col items-start lg:items-end justify-end">
+          <div class="text-[11px] font-mono uppercase tracking-[0.06em] text-studio-subtle lg:text-right">
+            <div>© 2026 Joash Odingo (TJ-ODINGO)</div>
+            <div class="mt-1">Tulsa, OK · Cloud &amp; DevOps Portfolio</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating 3D Angle HUD -->
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex items-center gap-1" role="group" aria-label="3D Camera Angle Presets">
+    <button class="hud-btn active" data-angle="0" title="Overview Hero">01</button>
+    <button class="hud-btn" data-angle="1" title="Experience Profile">02</button>
+    <button class="hud-btn" data-angle="2" title="Projects Core View">03</button>
+    <button class="hud-btn" data-angle="3" title="Delivery Stack">04</button>
+    <button class="hud-btn" data-angle="4" title="Skills Stack View">05</button>
+    <button class="hud-btn" id="hud-explode-btn" title="Toggle Exploded Core View">◫</button>
+  </div>
+
+  <!-- Project Runbook / Quick Inspection Modal -->
+  <div id="repo-modal" class="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="repo-modal-title">
+    <div class="w-full max-w-xl bg-[#F2F2F0] border border-studio-ink/25 p-6 sm:p-8 shadow-2xl max-h-[88svh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-black/12">
+        <div>
+          <div id="repo-modal-tag" class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-studio-crimson font-medium mb-1"></div>
+          <h3 id="repo-modal-title" class="font-mono text-lg sm:text-xl font-medium tracking-tight text-studio-ink break-words"></h3>
+        </div>
+        <button id="btn-close-repo-modal" class="p-1.5 border border-black/20 hover:bg-studio-ink hover:text-[#F2F2F0] transition-colors cursor-pointer" aria-label="Close repository details">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="repo-modal-desc" class="mt-4 text-[14px] leading-relaxed text-studio-muted"></p>
+
+      <div class="mt-5">
+        <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-studio-subtle mb-2">Stack &amp; Key Concepts</div>
+        <div id="repo-modal-stack" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="mt-5 bg-[#141414] text-[#ECECE9] p-4 font-mono text-[11.5px] leading-relaxed">
+        <div class="flex items-center justify-between text-[10px] text-white/45 mb-2 pb-2 border-b border-white/10">
+          <span>Quick Run / Verify</span>
+          <button id="btn-copy-modal-cmd" class="text-[#FF6A1A] hover:underline cursor-pointer">Copy Command</button>
+        </div>
+        <pre id="repo-modal-cmd" class="whitespace-pre-wrap break-all m-0"></pre>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-black/12 flex flex-wrap items-center justify-between gap-3">
+        <span id="repo-modal-status" class="font-mono text-[11px] px-2 py-1 border border-black/20 text-studio-ink"></span>
+        <a id="repo-modal-link" href="https://github.com/the-jodingo" target="_blank" rel="noopener noreferrer" class="spec-pill">
+          <span>Open on GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact / Profile Drawer -->
+  <div id="spec-drawer" class="drawer-backdrop fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel w-full max-w-md h-full p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-black/12">
+          <div class="flex items-center gap-2">
+            <span class="ember-dot"></span>
+            <span id="drawer-title" class="font-mono text-[11px] uppercase tracking-[0.08em] font-medium">TJ-ODINGO / Engineer Profile</span>
+          </div>
+          <button id="btn-close-drawer" class="p-1 border border-black/20 hover:bg-studio-ink hover:text-[#F2F2F0] transition-colors cursor-pointer" aria-label="Close panel">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-6 flex items-start gap-4">
+          <div class="w-20 h-24 shrink-0 overflow-hidden border border-black/20 bg-[#E0E0DC]">
+            <img src="assets/portrait.jpg" alt="Joash Odingo" class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="min-w-0">
+            <div class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-studio-subtle mb-1">Tulsa, OK · Remote (US)</div>
+            <h3 class="text-lg font-medium tracking-tight leading-snug">Joash Odingo</h3>
+            <div class="text-[12px] font-mono text-studio-crimson mt-0.5">Cloud &amp; DevOps Engineer</div>
+            <div class="text-[11px] text-studio-muted mt-1">US Citizen · No sponsorship required</div>
+          </div>
+        </div>
+
+        <p class="mt-4 text-[13.5px] leading-relaxed text-studio-muted font-light">
+          6+ years running 24/7 high-availability production lines at ProAmpac, now focused on AWS infrastructure, Terraform IaC, Docker, Kubernetes, Ansible, and CI/CD automation.
+        </p>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a href="https://github.com/the-jodingo" target="_blank" rel="noopener noreferrer" class="spec-pill secondary">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/the-jodingo" target="_blank" rel="noopener noreferrer" class="spec-pill secondary">LinkedIn ↗</a>
+          <a href="mailto:tjodingo@gmail.com" class="spec-pill secondary">Email ↗</a>
+        </div>
+
+        <div class="mt-6 bg-[#141414] text-[#E8E8E6] p-4 font-mono text-[11.5px] leading-relaxed border border-black/20">
+          <div class="flex items-center justify-between text-[10px] text-white/45 mb-2 pb-2 border-b border-white/10">
+            <span>the-jodingo@cloud-portfolio ~</span>
+            <span class="text-[#FF6A1A]">● OPEN TO ROLES</span>
+          </div>
+          <div><span class="text-white/50">$</span> whoami</div>
+          <div class="text-white/90 mb-1.5">joash-odingo · cloud &amp; devops engineer</div>
+          <div><span class="text-white/50">$</span> ls -1 ./portfolio | wc -l</div>
+          <div class="text-[#FF6A1A]"><span data-proj-total>16</span> verified labs &amp; AWS/IaC projects</div>
+        </div>
+
+        <form id="contact-form" class="mt-6 space-y-3">
+          <div class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-studio-subtle">Direct Message</div>
+          <input type="text" id="contact-name" required placeholder="Your Name / Company" class="w-full px-3 py-2 bg-white/80 border border-black/20 text-[13px] placeholder:text-black/35 focus:border-studio-ink" />
+          <input type="email" id="contact-email" required placeholder="you@company.com" class="w-full px-3 py-2 bg-white/80 border border-black/20 text-[13px] placeholder:text-black/35 focus:border-studio-ink" />
+          <button type="submit" class="spec-pill w-full justify-center py-2.5">Draft Intro Email →</button>
+        </form>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-black/12 flex items-center justify-between text-[11px] font-mono text-studio-subtle">
+        <span>tjodingo@gmail.com</span>
+        <button id="btn-copy-email" class="text-studio-ink underline underline-offset-4 hover:text-studio-ember cursor-pointer">Copy Email</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- CDN Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Copy unavailable');
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      // ============================================================
+      // MODULE 1: Verified Portfolio Repositories & Projects Data
+      // ============================================================
+      const portfolioProjects = [
+        // AWS / Terraform
+        {
+          id: 'terraform-aws-ec2-tier',
+          cat: 'aws',
+          tag: 'AWS · Terraform',
+          name: 'terraform-aws-ec2-tier',
+          desc: 'Modular 3-tier AWS architecture (VPC, subnets, EC2, ALB, Auto Scaling, RDS) with IMDSv2, AWS Systems Manager (SSM), Secrets Manager, Checkov, and tflint validation.',
+          stack: ['Terraform', 'AWS VPC', 'EC2/ALB', 'RDS', 'IMDSv2', 'Checkov', 'tflint'],
+          status: 'Resume Highlight',
+          cmd: 'terraform init && terraform fmt -check && terraform validate',
+          url: 'https://github.com/the-jodingo/terraform-aws-ec2-tier'
+        },
+        {
+          id: 'terraform-aws-cost-guardrails',
+          cat: 'aws',
+          tag: 'AWS · FinOps',
+          name: 'terraform-aws-cost-guardrails',
+          desc: 'Automated cost guardrails pairing AWS Budgets with a Python Lambda idle-resource reporter and KMS-encrypted SNS notifications.',
+          stack: ['Terraform', 'AWS Budgets', 'Python Lambda', 'KMS', 'SNS'],
+          status: 'Resume Highlight',
+          cmd: 'terraform plan -var-file=guardrails.tfvars',
+          url: 'https://github.com/the-jodingo/terraform-aws-cost-guardrails'
+        },
+        {
+          id: 'infra-platform-project',
+          cat: 'aws', cats: ['aws', 'docker', 'k8s', 'jenkins', 'gitops', 'obs'],
+          tag: 'Platform · Flagship',
+          name: 'infra-platform-project',
+          desc: 'Reference platform: Python service in a non-root image, Terraform VPC + EKS + ECR, Jenkins and GitHub Actions CI with Checkov/Trivy gates, Helm (HPA, PDB), Argo CD GitOps, and Prometheus alerts with a provisioned Grafana dashboard. See the Delivery Stack section.',
+          stack: ['Terraform EKS', 'Docker', 'Helm', 'Jenkins', 'Argo CD', 'Prometheus', 'Grafana', 'Trivy'],
+          status: 'Public · Flagship',
+          cmd: 'git clone https://github.com/the-jodingo/infra-platform-project.git && make up',
+          url: 'https://github.com/the-jodingo/infra-platform-project'
+        },
+        // Docker (5)
+        {
+          id: 'devops-docker-multistage-node-api',
+          cat: 'docker',
+          tag: 'Docker 01',
+          name: 'devops-docker-multistage-node-api',
+          desc: 'Multi-stage Node.js API container running as non-root UID 1000:1000 with JSON exec healthcheck and clean hadolint pass.',
+          stack: ['Docker', 'Node.js', 'Multi-Stage', 'Non-Root', 'Hadolint'],
+          status: 'Verified PASS',
+          cmd: 'git clone https://github.com/the-jodingo/devops-docker-multistage-node-api.git',
+          url: 'https://github.com/the-jodingo/devops-docker-multistage-node-api'
+        },
+        {
+          id: 'devops-docker-compose-fullstack',
+          cat: 'docker',
+          tag: 'Docker 02',
+          name: 'devops-docker-compose-fullstack',
+          desc: 'Full-stack Nginx + Flask + PostgreSQL + Redis Compose stack with service healthchecks and verified DB round-trip persistence.',
+          stack: ['Docker Compose', 'Nginx', 'Flask', 'PostgreSQL', 'Redis'],
+          status: 'Verified PASS',
+          cmd: 'git clone https://github.com/the-jodingo/devops-docker-compose-fullstack.git && docker compose up -d',
+          url: 'https://github.com/the-jodingo/devops-docker-compose-fullstack'
+        },
+        {
+          id: 'devops-docker-hardened-python-image',
+          cat: 'docker',
+          tag: 'Docker 03',
+          name: 'devops-docker-hardened-python-image',
+          desc: 'Security-hardened Python image verified under --read-only root filesystem and --cap-drop ALL serving /health 200.',
+          stack: ['Docker', 'Python', 'Read-Only FS', 'Capabilities Drop'],
+          status: 'Verified PASS',
+          cmd: 'docker run --rm --read-only --cap-drop ALL hardened-python-app',
+          url: 'https://github.com/the-jodingo/devops-docker-hardened-python-image'
+        },
+        {
+          id: 'devops-docker-ci-ghcr-pipeline',
+          cat: 'docker',
+          tag: 'Docker 04',
+          name: 'devops-docker-ci-ghcr-pipeline',
+          desc: 'GitHub Actions Buildx CI pipeline with layer caching, branch/SHA tagging, and automated image publishing to GHCR via short-lived GITHUB_TOKEN.',
+          stack: ['GitHub Actions', 'Docker Buildx', 'GHCR', 'Caching'],
+          status: 'Verified PASS',
+          cmd: 'git clone https://github.com/the-jodingo/devops-docker-ci-ghcr-pipeline.git',
+          url: 'https://github.com/the-jodingo/devops-docker-ci-ghcr-pipeline'
+        },
+        {
+          id: 'devops-docker-monitoring-stack',
+          cat: 'docker', cats: ['docker', 'obs'],
+          tag: 'Docker 05',
+          name: 'devops-docker-monitoring-stack',
+          desc: 'Prometheus, Grafana, cAdvisor, and Nginx monitoring stack designed for Linux hosts (node-exporter root mount noted on macOS Docker Desktop).',
+          stack: ['Prometheus', 'Grafana', 'cAdvisor', 'node-exporter', 'Nginx'],
+          status: 'Partial (macOS)',
+          cmd: 'git clone https://github.com/the-jodingo/devops-docker-monitoring-stack.git',
+          url: 'https://github.com/the-jodingo/devops-docker-monitoring-stack'
+        },
+        // Kubernetes (5)
+        {
+          id: 'devops-k8s-deployment-service',
+          cat: 'k8s',
+          tag: 'Kubernetes 01',
+          name: 'devops-k8s-deployment-service',
+          desc: '3-replica Nginx Deployment with readiness/liveness probes, resource requests/limits, maxUnavailable: 0 rolling updates, and ClusterIP Service.',
+          stack: ['Kubernetes', 'Deployment', 'Probes', 'Rolling Update', 'ClusterIP'],
+          status: 'kubeconform PASS',
+          cmd: 'kubectl apply -f namespace.yaml -f deployment.yaml -f service.yaml',
+          url: 'https://github.com/the-jodingo/devops-k8s-deployment-service'
+        },
+        {
+          id: 'devops-k8s-configmap-secret',
+          cat: 'k8s',
+          tag: 'Kubernetes 02',
+          name: 'devops-k8s-configmap-secret',
+          desc: 'Decoupled app configuration and Secret injection manifests (5 resources validated statically with kubeconform against K8s 1.29).',
+          stack: ['Kubernetes', 'ConfigMap', 'Secrets', 'kubeconform'],
+          status: 'kubeconform PASS',
+          cmd: 'kubeconform -strict -kubernetes-version 1.29.0 .',
+          url: 'https://github.com/the-jodingo/devops-k8s-configmap-secret'
+        },
+        {
+          id: 'devops-k8s-ingress-hpa',
+          cat: 'k8s',
+          tag: 'Kubernetes 03',
+          name: 'devops-k8s-ingress-hpa',
+          desc: 'HTTP Ingress routing paired with Horizontal Pod Autoscaling manifests (5 resources validated, shellcheck clean).',
+          stack: ['Kubernetes', 'Ingress', 'HPA', 'Autoscaling'],
+          status: 'kubeconform PASS',
+          cmd: 'git clone https://github.com/the-jodingo/devops-k8s-ingress-hpa.git',
+          url: 'https://github.com/the-jodingo/devops-k8s-ingress-hpa'
+        },
+        {
+          id: 'devops-k8s-statefulset-postgres',
+          cat: 'k8s',
+          tag: 'Kubernetes 04',
+          name: 'devops-k8s-statefulset-postgres',
+          desc: 'PostgreSQL StatefulSet with headless Service, volumeClaimTemplates PVC persistence across pod deletion, and exec-based probes.',
+          stack: ['Kubernetes', 'StatefulSet', 'PostgreSQL', 'PVC', 'Headless Svc'],
+          status: 'kubeconform PASS',
+          cmd: 'kubectl apply -f namespace.yaml -f secret.yaml -f service.yaml -f statefulset.yaml',
+          url: 'https://github.com/the-jodingo/devops-k8s-statefulset-postgres'
+        },
+        {
+          id: 'devops-k8s-rbac-networkpolicy',
+          cat: 'k8s',
+          tag: 'Kubernetes 05',
+          name: 'devops-k8s-rbac-networkpolicy',
+          desc: 'Secure-by-default namespace combining Pod Security Admission (restricted), least-privilege RBAC, and default-deny Calico NetworkPolicy.',
+          stack: ['Kubernetes', 'RBAC', 'NetworkPolicy', 'Pod Security', 'Calico'],
+          status: 'Pending push',
+          cmd: 'kubectl auth can-i list pods -n secure-demo --as=system:serviceaccount:secure-demo:app-reader',
+          url: 'https://github.com/the-jodingo/devops-k8s-rbac-networkpolicy'
+        },
+        // Jenkins CI/CD (public repos)
+        {
+          id: 'fleetops-dispatch', cat: 'jenkins', cats: ['jenkins', 'docker'], tag: 'Jenkins · Spring Boot',
+          name: 'fleetops-dispatch',
+          desc: 'Logistics and fleet dispatch SLA tracker: Java 21 Spring Boot WAR with a Jenkins pipeline through SonarQube, Nexus, Tomcat and Docker Hub.',
+          stack: ['Jenkins', 'Java 21', 'SonarQube', 'Nexus', 'Tomcat', 'Docker Hub'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/fleetops-dispatch.git', url: 'https://github.com/the-jodingo/fleetops-dispatch'
+        },
+        {
+          id: 'Liams_Bikes', cat: 'jenkins', cats: ['jenkins'], tag: 'Jenkins · 3-Tier',
+          name: 'Liams_Bikes',
+          desc: '3-tier Java bike rental app: Maven WAR on Tomcat 9 with MySQL 8, built and deployed by a Jenkins pipeline.',
+          stack: ['Jenkins', 'Maven', 'Tomcat 9', 'MySQL 8'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/Liams_Bikes.git', url: 'https://github.com/the-jodingo/Liams_Bikes'
+        },
+        {
+          id: 'la-charreada-webapp', cat: 'jenkins', cats: ['jenkins', 'aws'], tag: 'Jenkins · S3',
+          name: 'la-charreada-webapp',
+          desc: 'Java 21 + Spring Boot web app with a Jenkins pipeline that publishes to Amazon S3.',
+          stack: ['Jenkins', 'Spring Boot', 'Java 21', 'Amazon S3'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/la-charreada-webapp.git', url: 'https://github.com/the-jodingo/la-charreada-webapp'
+        },
+        {
+          id: 'Jenkins_Project0', cat: 'jenkins', cats: ['jenkins', 'docker'], tag: 'Jenkins · Docker',
+          name: 'Jenkins_Project0',
+          desc: 'Maven WAR project with a Dockerfile, a Jenkins pipeline and Tomcat deployment.',
+          stack: ['Jenkins', 'Maven', 'Docker', 'Tomcat'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/Jenkins_Project0.git', url: 'https://github.com/the-jodingo/Jenkins_Project0'
+        },
+        {
+          id: 'ridgeline-mtb', cat: 'jenkins', cats: ['jenkins'], tag: 'Jenkins · Tomcat',
+          name: 'ridgeline-mtb',
+          desc: 'Mountain-bike shop web app shipped by a Jenkins pipeline: Maven build, WAR deploy to Tomcat.',
+          stack: ['Jenkins', 'Maven', 'Tomcat'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/ridgeline-mtb.git', url: 'https://github.com/the-jodingo/ridgeline-mtb'
+        },
+        {
+          id: 'Hotstar-App', cat: 'jenkins', cats: ['jenkins', 'aws'], tag: 'Jenkins · EC2',
+          name: 'Hotstar-App',
+          desc: 'JSP streaming-site clone packaged as a Maven WAR and deployed by Jenkins to Tomcat 9 on EC2.',
+          stack: ['Jenkins', 'Maven', 'JSP', 'Tomcat 9', 'EC2'],
+          status: 'Public', cmd: 'git clone https://github.com/the-jodingo/Hotstar-App.git', url: 'https://github.com/the-jodingo/Hotstar-App'
+        },
+        // Ansible (3)
+        {
+          id: 'devops-ansible-webserver-nginx',
+          cat: 'ansible',
+          tag: 'Ansible 01',
+          name: 'devops-ansible-webserver-nginx',
+          desc: 'Reusable, idempotent Nginx web server Ansible role passing both syntax-check and ansible-lint with zero findings.',
+          stack: ['Ansible', 'Nginx', 'Linux', 'ansible-lint'],
+          status: 'ansible-lint PASS',
+          cmd: 'ansible-playbook site.yml --syntax-check && ansible-lint',
+          url: 'https://github.com/the-jodingo/devops-ansible-webserver-nginx'
+        },
+        {
+          id: 'devops-ansible-server-hardening',
+          cat: 'ansible',
+          tag: 'Ansible 02',
+          name: 'devops-ansible-server-hardening',
+          desc: 'Automated Linux server hardening baseline playbook passing syntax-check and ansible-lint with zero findings.',
+          stack: ['Ansible', 'SSH Hardening', 'CIS Baseline', 'Linux'],
+          status: 'ansible-lint PASS',
+          cmd: 'ansible-playbook site.yml --check --diff -K',
+          url: 'https://github.com/the-jodingo/devops-ansible-server-hardening'
+        },
+        {
+          id: 'devops-ansible-docker-install-deploy',
+          cat: 'ansible',
+          tag: 'Ansible 03',
+          name: 'devops-ansible-docker-install-deploy',
+          desc: 'Two-role playbook installing Docker Engine via official deb822_repository signing key and deploying containers via community.docker.',
+          stack: ['Ansible', 'Docker', 'deb822_repository', 'community.docker'],
+          status: 'Syntax PASS',
+          cmd: 'ansible-galaxy collection install -r requirements.yml && ansible-playbook site.yml -K',
+          url: 'https://github.com/the-jodingo/devops-ansible-docker-install-deploy'
+        }
+      ];
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+
+      function renderProjects() {
+        const grid = document.getElementById('projects-grid');
+        const empty = document.getElementById('projects-empty');
+        if (!grid) return;
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = portfolioProjects.filter((p) => {
+          const cats = p.cats || [p.cat];
+          const matchCat = activeFilter === 'all' || cats.includes(activeFilter);
+          const hay = (p.name + ' ' + p.tag + ' ' + p.desc + ' ' + p.stack.join(' ')).toLowerCase();
+          return matchCat && (!q || hay.includes(q));
+        });
+
+        document.getElementById('count-all').textContent = String(portfolioProjects.length);
+        document.querySelectorAll('[data-proj-total]').forEach(el => { el.textContent = String(portfolioProjects.length); });
+        document.querySelectorAll('[data-count]').forEach(el => {
+          const k = el.getAttribute('data-count');
+          el.textContent = String(portfolioProjects.filter(p => (p.cats || [p.cat]).includes(k)).length);
+        });
+        const escH = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        empty.classList.toggle('hidden', filtered.length > 0);
+
+        grid.innerHTML = filtered.map((p) => `
+          <article class="studio-panel p-5 flex flex-col justify-between gap-4 hover:border-studio-ink transition-colors group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-studio-crimson font-medium">${escH(p.tag)}</span>
+                <span class="font-mono text-[9.5px] px-1.5 py-0.5 border border-black/15 text-studio-subtle">${escH(p.status)}</span>
+              </div>
+              <h3 class="font-mono text-[12.5px] font-medium text-studio-ink break-words">${escH(p.name)}</h3>
+              <p class="mt-2 text-[12.5px] leading-relaxed text-studio-muted font-light">${escH(p.desc)}</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                ${p.stack.slice(0, 4).map(s => `<span class="font-mono text-[9.5px] px-1.5 py-0.5 bg-black/[0.04] text-studio-muted">${escH(s)}</span>`).join('')}
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-black/10 font-mono text-[10.5px]">
+              <button class="text-studio-ink hover:text-studio-ember underline underline-offset-4 cursor-pointer" data-inspect-id="${escH(p.id)}">Inspect CLI</button>
+              <a href="${escH(p.url)}" target="_blank" rel="noopener noreferrer" class="text-studio-ink hover:text-studio-ember flex items-center gap-1">
+                <span>GitHub</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-inspect-id]').forEach((btn) => {
+          btn.addEventListener('click', () => openRepoModal(btn.getAttribute('data-inspect-id')));
+        });
+      }
+
+      // Modal for quick CLI / runbook inspection
+      const repoModal = document.getElementById('repo-modal');
+      function openRepoModal(id) {
+        const p = portfolioProjects.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('repo-modal-tag').textContent = p.tag;
+        document.getElementById('repo-modal-title').textContent = p.name;
+        document.getElementById('repo-modal-desc').textContent = p.desc;
+        document.getElementById('repo-modal-cmd').textContent = '$ ' + p.cmd;
+        document.getElementById('repo-modal-status').textContent = p.status;
+        document.getElementById('repo-modal-link').href = p.url;
+        document.getElementById('repo-modal-stack').innerHTML = p.stack.map(s =>
+          `<span class="font-mono text-[10.5px] px-2 py-0.5 border border-black/15 bg-white/70 text-studio-ink">${String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}</span>`
+        ).join('');
+        repoModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeRepoModal() {
+        repoModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('btn-close-repo-modal').addEventListener('click', closeRepoModal);
+      repoModal.addEventListener('click', (e) => { if (e.target === repoModal) closeRepoModal(); });
+      document.getElementById('btn-copy-modal-cmd').addEventListener('click', () => {
+        const txt = document.getElementById('repo-modal-cmd').textContent.replace(/^\$\s*/, '');
+        copyText(txt, 'Command copied to clipboard');
+      });
+
+      // Filter & search bindings
+      const filterBtns = document.querySelectorAll('[data-proj-filter]');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-proj-filter');
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.classList.toggle('secondary', !active);
+          });
+          renderProjects();
+        });
+      });
+
+      document.getElementById('proj-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProjects();
+      });
+
+      // Live GitHub API sync (public CORS endpoint with clean fallback)
+      document.getElementById('btn-sync-github').addEventListener('click', async () => {
+        const statusEl = document.getElementById('sync-status');
+        const labelEl = document.getElementById('sync-label');
+        labelEl.textContent = 'Syncing...';
+        statusEl.classList.remove('hidden');
+        statusEl.textContent = 'Checking public repositories at api.github.com/users/the-jodingo/repos...';
+
+        try {
+          const res = await fetch('https://api.github.com/users/the-jodingo/repos?per_page=100&sort=updated');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const repos = await res.json();
+          const publicCount = Array.isArray(repos) ? repos.length : 0;
+
+          let added = 0;
+          if (Array.isArray(repos)) {
+            repos.forEach((r) => {
+              const existing = portfolioProjects.find(p => p.name.toLowerCase() === r.name.toLowerCase());
+              if (existing) {
+                existing.url = r.html_url || existing.url;
+                existing.status = `Public · ★${r.stargazers_count || 0}`;
+              } else if (!r.fork) {
+                portfolioProjects.push({
+                  id: 'gh-' + r.name,
+                  cat: (r.language || '').toLowerCase().includes('hcl') ? 'aws' : /jenkins/i.test((r.name || '') + ' ' + (r.description || '')) ? 'jenkins' : 'docker',
+                  tag: r.language || 'GitHub Repo',
+                  name: r.name,
+                  desc: r.description || 'Public repository from github.com/the-jodingo.',
+                  stack: [r.language || 'Code', `★ ${r.stargazers_count || 0}`],
+                  status: 'Public GitHub',
+                  cmd: `git clone ${r.clone_url || r.html_url}`,
+                  url: r.html_url
+                });
+                added++;
+              }
+            });
+          }
+
+          renderProjects();
+          statusEl.textContent = `Synced ${publicCount} public GitHub repo(s) (${added} newly added). Private portfolio repos remain visible from your verified index.`;
+          labelEl.textContent = 'Synced ✓';
+          showToast('GitHub sync complete');
+        } catch (err) {
+          statusEl.textContent = 'Could not reach api.github.com (network or rate limit). Showing your ' + portfolioProjects.length + ' verified local portfolio entries.';
+          labelEl.textContent = 'Sync Live GitHub';
+          showToast('Using verified portfolio catalog');
+        }
+      });
+
+      renderProjects();
+
+      // ============================================================
+      // MODULE 2: Procedural PBR Textures & Real-time 3D Stage
+      // ============================================================
+      function createPerforatedTextures() {
+        const size = 512;
+        const aC = document.createElement('canvas');
+        const bC = document.createElement('canvas');
+        const rC = document.createElement('canvas');
+        aC.width = bC.width = rC.width = size;
+        aC.height = bC.height = rC.height = size;
+        const aCtx = aC.getContext('2d');
+        const bCtx = bC.getContext('2d');
+        const rCtx = rC.getContext('2d');
+
+        aCtx.fillStyle = '#E6E6E2'; aCtx.fillRect(0, 0, size, size);
+        for (let y = 0; y < size; y += 2) {
+          const v = 224 + Math.sin(y * 0.7) * 4 + (Math.random() * 4 - 2);
+          aCtx.fillStyle = `rgba(${v},${v},${v - 2},0.18)`;
+          aCtx.fillRect(0, y, size, 1);
+        }
+        bCtx.fillStyle = '#D0D0D0'; bCtx.fillRect(0, 0, size, size);
+        rCtx.fillStyle = '#7A7A7A'; rCtx.fillRect(0, 0, size, size);
+
+        const spacingX = 28, spacingY = 24, holeR = 6.2;
+        for (let row = 0; row < size / spacingY + 1; row++) {
+          for (let col = 0; col < size / spacingX + 1; col++) {
+            const cx = col * spacingX + (row % 2 === 1 ? spacingX / 2 : 0);
+            const cy = row * spacingY;
+            aCtx.beginPath(); aCtx.arc(cx, cy, holeR + 1.6, 0, Math.PI * 2); aCtx.fillStyle = '#C6C6C1'; aCtx.fill();
+            const g = aCtx.createRadialGradient(cx - 1, cy - 1, 0.5, cx, cy, holeR);
+            g.addColorStop(0, '#181312'); g.addColorStop(0.75, '#251D1A'); g.addColorStop(1, '#3C322F');
+            aCtx.beginPath(); aCtx.arc(cx, cy, holeR, 0, Math.PI * 2); aCtx.fillStyle = g; aCtx.fill();
+
+            bCtx.beginPath(); bCtx.arc(cx, cy, holeR + 1.5, 0, Math.PI * 2); bCtx.fillStyle = '#FFFFFF'; bCtx.fill();
+            bCtx.beginPath(); bCtx.arc(cx, cy, holeR, 0, Math.PI * 2); bCtx.fillStyle = '#0A0A0A'; bCtx.fill();
+
+            rCtx.beginPath(); rCtx.arc(cx, cy, holeR + 1.5, 0, Math.PI * 2); rCtx.fillStyle = '#484848'; rCtx.fill();
+            rCtx.beginPath(); rCtx.arc(cx, cy, holeR, 0, Math.PI * 2); rCtx.fillStyle = '#F0F0F0'; rCtx.fill();
+          }
+        }
+        const mk = (c, isColor) => {
+          const t = new THREE.CanvasTexture(c);
+          t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          t.repeat.set(2.2, 2.8);
+          t.anisotropy = 4;
+          if (isColor) t.encoding = THREE.sRGBEncoding;
+          return t;
+        };
+        return { map: mk(aC, true), bumpMap: mk(bC, false), roughnessMap: mk(rC, false) };
+      }
+
+      function createOrganicCharredTexture() {
+        const size = 512;
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#181515'; ctx.fillRect(0, 0, size, size);
+        for (let i = 0; i < 180; i++) {
+          const x = Math.random() * size;
+          ctx.strokeStyle = i % 9 === 0 ? 'rgba(139,30,30,0.45)' : `rgba(42,38,38,${0.18 + Math.random() * 0.3})`;
+          ctx.lineWidth = 1 + Math.random() * 2.5;
+          ctx.beginPath(); ctx.moveTo(x, 0);
+          ctx.bezierCurveTo(x + (Math.random() * 40 - 20), size * 0.33, x + (Math.random() * 40 - 20), size * 0.66, x + (Math.random() * 24 - 12), size);
+          ctx.stroke();
+        }
+        const t = new THREE.CanvasTexture(c);
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(1, 3);
+        t.encoding = THREE.sRGBEncoding;
+        return t;
+      }
+
+      function createSoftShadowTexture() {
+        const size = 256;
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(size / 2, size / 2, 12, size / 2, size / 2, size / 2);
+        g.addColorStop(0, 'rgba(20, 20, 20, 0.28)');
+        g.addColorStop(0.45, 'rgba(20, 20, 20, 0.11)');
+        g.addColorStop(1, 'rgba(20, 20, 20, 0.0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, size, size);
+        return new THREE.CanvasTexture(c);
+      }
+
+      class ProductScene {
+        constructor(canvasId) {
+          this.canvas = document.getElementById(canvasId);
+          this.supported = true;
+          this.scrollProgress = 0;
+          this.pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+          this.exploded = false;
+          this.explodeFactor = 0;
+          this.clock = new THREE.Clock();
+          this.current = { x: 1.62, y: 0.05, z: 0, rx: 0.20, ry: -0.56, rz: -0.05, scale: 0.96 };
+          this.init();
+        }
+
+        init() {
+          try {
+            this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+          } catch (e) {
+            this.supported = false;
+            this.canvas.classList.add('hidden');
+            document.getElementById('webgl-fallback').classList.remove('hidden');
+            return;
+          }
+          this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          this.renderer.setSize(window.innerWidth, window.innerHeight);
+          this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          this.renderer.toneMappingExposure = 1.08;
+          this.renderer.outputEncoding = THREE.sRGBEncoding;
+          this.renderer.shadowMap.enabled = true;
+          this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+          this.scene = new THREE.Scene();
+          this.camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+          this.camera.position.set(0, 0.2, 8.2);
+
+          this.rootGroup = new THREE.Group();
+          this.hardwareGroup = new THREE.Group();
+          this.organicGroup = new THREE.Group();
+          this.rootGroup.add(this.organicGroup);
+          this.rootGroup.add(this.hardwareGroup);
+          this.scene.add(this.rootGroup);
+
+          this.buildLighting();
+          this.buildHardware();
+          this.buildTendrils();
+          this.buildShadow();
+
+          window.addEventListener('resize', () => this.handleResize(), { passive: true });
+          window.addEventListener('pointermove', (e) => {
+            if (prefersReducedMotion) return;
+            this.pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
+            this.pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
+          }, { passive: true });
+
+          this.handleResize();
+          this.applyMilestone(0, true);
+          this.animate();
+        }
+
+        buildLighting() {
+          this.scene.add(new THREE.HemisphereLight(0xF8F8F6, 0xC4C4BF, 0.92));
+          const key = new THREE.DirectionalLight(0xFFFDF8, 1.35);
+          key.position.set(5.5, 6.5, 6.0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+          this.scene.add(key);
+          const fill = new THREE.DirectionalLight(0xE2E8F0, 0.65); fill.position.set(-6, 2, 4); this.scene.add(fill);
+          const rim = new THREE.DirectionalLight(0xFFFFFF, 0.95); rim.position.set(-2, 5, -5.5); this.scene.add(rim);
+          const bot = new THREE.DirectionalLight(0xECECE8, 0.45); bot.position.set(0, -5, 2.5); this.scene.add(bot);
+        }
+
+        roundedShape(w, h, r) {
+          const s = new THREE.Shape(), hw = w / 2, hh = h / 2;
+          s.moveTo(-hw + r, -hh); s.lineTo(hw - r, -hh); s.quadraticCurveTo(hw, -hh, hw, -hh + r);
+          s.lineTo(hw, hh - r); s.quadraticCurveTo(hw, hh, hw - r, hh);
+          s.lineTo(-hw + r, hh); s.quadraticCurveTo(-hw, hh, -hw, hh - r);
+          s.lineTo(-hw, -hh + r); s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+          return s;
+        }
+
+        buildHardware() {
+          const perf = createPerforatedTextures();
+          const shellMat = new THREE.MeshStandardMaterial({ color: 0xECECE8, metalness: 0.28, roughness: 0.42 });
+          const perfMat = new THREE.MeshStandardMaterial({ color: 0xF0F0EC, map: perf.map, bumpMap: perf.bumpMap, bumpScale: 0.04, roughnessMap: perf.roughnessMap, metalness: 0.34, roughness: 0.56 });
+          const darkMat = new THREE.MeshStandardMaterial({ color: 0x1D1D1C, metalness: 0.72, roughness: 0.32 });
+          const trimMat = new THREE.MeshStandardMaterial({ color: 0xD2D2CE, metalness: 0.82, roughness: 0.24 });
+          this.emberCoreMat = new THREE.MeshStandardMaterial({ color: 0xFF6A1A, emissive: 0xFF5A0A, emissiveIntensity: 2.4, roughness: 0.25, metalness: 0.1 });
+          const crimsonMat = new THREE.MeshStandardMaterial({ color: 0x8B1E1E, emissive: 0x4A0B0B, emissiveIntensity: 0.5, metalness: 0.35, roughness: 0.4 });
+
+          const bodyGeo = new THREE.ExtrudeGeometry(this.roundedShape(2.15, 2.85, 0.26), { depth: 0.68, bevelEnabled: true, bevelSegments: 5, steps: 1, bevelSize: 0.08, bevelThickness: 0.08 });
+          bodyGeo.center();
+          const bodyMesh = new THREE.Mesh(bodyGeo, shellMat);
+          bodyMesh.castShadow = true; bodyMesh.receiveShadow = true;
+          this.hardwareGroup.add(bodyMesh);
+
+          const coreGroup = new THREE.Group();
+          coreGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.72, 2.38, 0.56), darkMat));
+          const die = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.92, 0.66), this.emberCoreMat);
+          die.position.set(0, -0.1, 0); coreGroup.add(die);
+          this.coreLight = new THREE.PointLight(0xFF6A1A, 2.6, 5.2, 2);
+          this.coreLight.position.set(0, -0.1, 0.55); coreGroup.add(this.coreLight);
+          this.bottomCoreLight = new THREE.PointLight(0xFF6A1A, 2.2, 4.5, 2);
+          this.bottomCoreLight.position.set(0, -1.45, 0); coreGroup.add(this.bottomCoreLight);
+
+          const finGeo = new THREE.BoxGeometry(1.55, 0.05, 0.42);
+          for (let i = 0; i < 9; i++) {
+            const fin = new THREE.Mesh(finGeo, i === 4 ? this.emberCoreMat : darkMat);
+            fin.position.set(0, -1.32 - (i % 2 === 0 ? 0.01 : 0.04), -0.22 + i * 0.055);
+            coreGroup.add(fin);
+          }
+          const bus = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.045, 0.62), crimsonMat);
+          bus.position.set(0, 0.62, 0); coreGroup.add(bus);
+          this.hardwareGroup.add(coreGroup);
+
+          const plateGeo = new THREE.ExtrudeGeometry(this.roundedShape(1.92, 2.60, 0.16), { depth: 0.06, bevelEnabled: true, bevelSegments: 3, bevelSize: 0.025, bevelThickness: 0.025 });
+          plateGeo.center();
+          this.frontPlate = new THREE.Group();
+          const fMesh = new THREE.Mesh(plateGeo, perfMat); fMesh.castShadow = true; fMesh.receiveShadow = true;
+          this.frontPlate.add(fMesh);
+          // Circular portrait faceplate (replaces radio/aperture emblem)
+          const portraitRadius = 0.62;
+          const portraitY = -0.08;
+          const outerBezel = new THREE.Mesh(new THREE.RingGeometry(portraitRadius + 0.03, portraitRadius + 0.095, 64), trimMat);
+          outerBezel.position.set(0, portraitY, 0.062);
+          this.frontPlate.add(outerBezel);
+
+          const emberHalo = new THREE.Mesh(new THREE.RingGeometry(portraitRadius + 0.005, portraitRadius + 0.03, 64), this.emberCoreMat);
+          emberHalo.position.set(0, portraitY, 0.060);
+          this.frontPlate.add(emberHalo);
+
+          const portraitImgEl = document.querySelector('.studio-portrait-bg img');
+          const portraitSrc = portraitImgEl ? portraitImgEl.getAttribute('src') : '';
+          const portraitDiscGeo = new THREE.CircleGeometry(portraitRadius, 64);
+          const portraitMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+          const portraitDisc = new THREE.Mesh(portraitDiscGeo, portraitMat);
+          portraitDisc.position.set(0, portraitY, 0.058);
+          this.frontPlate.add(portraitDisc);
+
+          if (portraitSrc) {
+            const texLoader = new THREE.TextureLoader();
+            texLoader.load(portraitSrc, (tex) => {
+              tex.encoding = THREE.sRGBEncoding;
+              tex.minFilter = THREE.LinearFilter;
+              const img = tex.image;
+              if (img && img.width && img.height) {
+                const aspect = img.width / img.height;
+                if (aspect < 1) {
+                  // Portrait image: crop nicely around head, shoulders & crimson tie
+                  tex.repeat.set(1, aspect * 1.05);
+                  tex.offset.set(0, Math.max(0, 1 - aspect * 1.08));
+                } else {
+                  tex.repeat.set(1 / aspect, 1);
+                  tex.offset.set((1 - 1 / aspect) / 2, 0);
+                }
+              }
+              portraitMat.map = tex;
+              portraitMat.needsUpdate = true;
+            });
+          }
+          const slot = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.13, 0.04), darkMat); slot.position.set(0, 0.92, 0.042); this.frontPlate.add(slot);
+          const sGlow = new THREE.Mesh(new THREE.BoxGeometry(0.90, 0.028, 0.045), this.emberCoreMat); sGlow.position.set(0, 0.92, 0.045); this.frontPlate.add(sGlow);
+          const pip = new THREE.Mesh(new THREE.CircleGeometry(0.034, 16), crimsonMat); pip.position.set(-0.68, 0.92, 0.056); this.frontPlate.add(pip);
+          this.frontPlate.position.z = 0.43;
+          this.hardwareGroup.add(this.frontPlate);
+
+          this.backPlate = new THREE.Mesh(plateGeo, perfMat);
+          this.backPlate.position.z = -0.43;
+          this.hardwareGroup.add(this.backPlate);
+
+          this.sideDialGroup = new THREE.Group();
+          const dGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.14, 32); dGeo.rotateZ(Math.PI / 2);
+          this.sideDialGroup.add(new THREE.Mesh(dGeo, trimMat));
+          this.sideDialGroup.position.set(1.19, 0.56, 0);
+          this.hardwareGroup.add(this.sideDialGroup);
+
+          const bRingGeo = new THREE.TorusGeometry(0.42, 0.028, 12, 40); bRingGeo.rotateX(Math.PI / 2);
+          const bRing = new THREE.Mesh(bRingGeo, trimMat); bRing.position.set(0, -1.50, 0); this.hardwareGroup.add(bRing);
+          const bGlowGeo = new THREE.CircleGeometry(0.36, 32); bGlowGeo.rotateX(Math.PI / 2);
+          const bGlow = new THREE.Mesh(bGlowGeo, this.emberCoreMat); bGlow.position.set(0, -1.49, 0); this.hardwareGroup.add(bGlow);
+        }
+
+        buildTendrils() {
+          const charMat = new THREE.MeshStandardMaterial({ color: 0x1A1717, map: createOrganicCharredTexture(), metalness: 0.22, roughness: 0.72 });
+          const veinMat = new THREE.MeshStandardMaterial({ color: 0x8B1E1E, emissive: 0x5C0E0E, emissiveIntensity: 0.65, metalness: 0.28, roughness: 0.42 });
+          const curves = [
+            new THREE.CatmullRomCurve3([new THREE.Vector3(-1.95, -1.85, -0.75), new THREE.Vector3(-1.35, -0.85, -0.92), new THREE.Vector3(-1.18, 0.45, -0.45), new THREE.Vector3(-0.35, 1.55, -0.68), new THREE.Vector3(1.15, 2.05, -0.95)]),
+            new THREE.CatmullRomCurve3([new THREE.Vector3(1.85, -1.75, -0.55), new THREE.Vector3(1.38, -0.65, -0.85), new THREE.Vector3(0.95, 0.15, -0.95), new THREE.Vector3(1.42, 1.15, -0.35), new THREE.Vector3(0.75, 1.88, -0.25)]),
+            new THREE.CatmullRomCurve3([new THREE.Vector3(-1.55, -1.35, 0.45), new THREE.Vector3(-0.72, -1.82, 0.25), new THREE.Vector3(0.18, -1.92, -0.25), new THREE.Vector3(1.22, -1.48, -0.55)]),
+          ];
+          curves.forEach((curve, idx) => {
+            const radius = idx < 2 ? 0.12 : 0.068;
+            const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, radius, 12, false), charMat);
+            tube.castShadow = true;
+            this.organicGroup.add(tube);
+            const pts = curve.getPoints(24).map((p, k) => new THREE.Vector3(p.x + Math.sin(k * 0.55 + idx) * (radius * 0.85), p.y + Math.cos(k * 0.45) * (radius * 0.45), p.z + radius * 0.88));
+            this.organicGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, idx < 2 ? 0.022 : 0.014, 8, false), veinMat));
+          });
+        }
+
+        buildShadow() {
+          this.shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6), new THREE.MeshBasicMaterial({ map: createSoftShadowTexture(), transparent: true, depthWrite: false, opacity: 0.72 }));
+          this.shadowPlane.rotation.x = -Math.PI / 2;
+          this.shadowPlane.position.set(1.55, -2.35, -0.35);
+          this.scene.add(this.shadowPlane);
+        }
+
+        loadExternalGLB(file) {
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js';
+          s.onload = () => {
+            new THREE.GLTFLoader().load(url, (gltf) => {
+              this.hardwareGroup.children.forEach(c => { c.visible = false; });
+              const m = gltf.scene;
+              const box = new THREE.Box3().setFromObject(m);
+              const sz = box.getSize(new THREE.Vector3());
+              const sc = 2.6 / (Math.max(sz.x, sz.y, sz.z) || 1);
+              m.scale.setScalar(sc);
+              m.position.sub(box.getCenter(new THREE.Vector3()).multiplyScalar(sc));
+              this.hardwareGroup.add(m);
+              showToast('Custom GLB loaded');
+              URL.revokeObjectURL(url);
+            }, undefined, () => { showToast('Could not parse GLB'); URL.revokeObjectURL(url); });
+          };
+          document.head.appendChild(s);
+        }
+
+        getTargetForProgress(p) {
+          const isMob = window.innerWidth < 1024;
+          const kfs = isMob ? [
+            { p: 0.0, x: 0, y: 1.0, z: -0.9, rx: 0.22, ry: -0.55, rz: -0.05, s: 0.66 },
+            { p: 0.35, x: 0, y: 0.6, z: -1.6, rx: 0.08, ry: -1.42, rz: 0.02, s: 0.58 },
+            { p: 0.70, x: 0, y: 0.45, z: -1.5, rx: -1.0, ry: -0.42, rz: 0.06, s: 0.58 },
+            { p: 1.0, x: 0, y: 0.65, z: -1.5, rx: 0.16, ry: 0.42, rz: -0.04, s: 0.58 },
+          ] : [
+            { p: 0.0, x: 1.62, y: 0.05, z: 0, rx: 0.20, ry: -0.56, rz: -0.05, s: 0.96 },
+            { p: 0.33, x: -1.55, y: 0.02, z: -0.35, rx: 0.06, ry: -1.46, rz: 0.03, s: 0.94 },
+            { p: 0.66, x: 2.15, y: 0.18, z: -1.2, rx: -1.02, ry: -0.38, rz: 0.06, s: 0.80 },
+            { p: 1.0, x: 1.72, y: 0.10, z: -0.65, rx: 0.16, ry: 0.45, rz: -0.04, s: 0.88 },
+          ];
+          const cp = Math.max(0, Math.min(1, p));
+          let a = kfs[0], b = kfs[kfs.length - 1];
+          for (let i = 0; i < kfs.length - 1; i++) {
+            if (cp >= kfs[i].p && cp <= kfs[i + 1].p) { a = kfs[i]; b = kfs[i + 1]; break; }
+          }
+          const t = Math.max(0, Math.min(1, (cp - a.p) / ((b.p - a.p) || 1)));
+          const e = t * t * (3 - 2 * t);
+          return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, z: a.z + (b.z - a.z) * e, rx: a.rx + (b.rx - a.rx) * e, ry: a.ry + (b.ry - a.ry) * e, rz: a.rz + (b.rz - a.rz) * e, scale: a.s + (b.s - a.s) * e };
+        }
+
+        applyMilestone(p, instant) {
+          this.scrollProgress = p;
+          if (instant) {
+            const t = this.getTargetForProgress(p);
+            Object.assign(this.current, t);
+          }
+        }
+
+        toggleExplode() { this.exploded = !this.exploded; return this.exploded; }
+
+        handleResize() {
+          if (!this.supported) return;
+          this.camera.aspect = window.innerWidth / window.innerHeight;
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(window.innerWidth, window.innerHeight);
+          this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        }
+
+        animate() {
+          if (!this.supported) return;
+          requestAnimationFrame(() => this.animate());
+          const dt = Math.min(this.clock.getDelta(), 0.05);
+          const el = this.clock.getElapsedTime();
+          this.pointer.x += (this.pointer.tx - this.pointer.x) * Math.min(1, dt * 4.5);
+          this.pointer.y += (this.pointer.ty - this.pointer.y) * Math.min(1, dt * 4.5);
+          const t = this.getTargetForProgress(this.scrollProgress);
+          const d = prefersReducedMotion ? 1 : Math.min(1, dt * 4.2);
+          const floatY = prefersReducedMotion ? 0 : Math.sin(el * 1.1) * 0.06;
+
+          this.current.x += (t.x - this.current.x) * d;
+          this.current.y += ((t.y + floatY) - this.current.y) * d;
+          this.current.z += (t.z - this.current.z) * d;
+          this.current.rx += ((t.rx + this.pointer.y * 0.14) - this.current.rx) * d;
+          this.current.ry += ((t.ry + this.pointer.x * 0.22) - this.current.ry) * d;
+          this.current.rz += (t.rz - this.current.rz) * d;
+          this.current.scale += (t.scale - this.current.scale) * d;
+
+          this.rootGroup.position.set(this.current.x, this.current.y, this.current.z);
+          this.rootGroup.rotation.set(this.current.rx, this.current.ry, this.current.rz);
+          this.rootGroup.scale.setScalar(this.current.scale);
+
+          this.organicGroup.rotation.y = this.pointer.x * 0.14 + (prefersReducedMotion ? 0 : Math.sin(el * 0.45) * 0.04);
+          this.organicGroup.rotation.x = this.pointer.y * 0.08;
+
+          const te = this.exploded ? 1 : 0;
+          this.explodeFactor += (te - this.explodeFactor) * Math.min(1, dt * 5.2);
+          if (this.frontPlate && this.backPlate) {
+            this.frontPlate.position.z = 0.43 + this.explodeFactor * 0.68;
+            this.backPlate.position.z = -0.43 - this.explodeFactor * 0.58;
+            if (this.sideDialGroup) this.sideDialGroup.position.x = 1.19 + this.explodeFactor * 0.34;
+          }
+          if (this.shadowPlane) {
+            this.shadowPlane.position.x = this.current.x;
+            this.shadowPlane.position.y = window.innerWidth < 1024 ? -1.0 : -2.28;
+            this.shadowPlane.scale.setScalar((1 - Math.max(0, this.current.y) * 0.12) * this.current.scale);
+          }
+          if (this.emberCoreMat && this.coreLight) {
+            const pulse = prefersReducedMotion ? 1 : (0.86 + Math.sin(el * 2.1) * 0.22);
+            const boost = 1 + this.explodeFactor * 0.65;
+            this.emberCoreMat.emissiveIntensity = 2.4 * pulse * boost;
+            this.coreLight.intensity = 2.4 * pulse * boost;
+          }
+          this.renderer.render(this.scene, this.camera);
+        }
+      }
+
+      const productScene = new ProductScene('webgl-stage');
+      if (prefersReducedMotion) {
+        const ml = document.getElementById('motion-status-label');
+        if (ml) ml.textContent = 'REDUCED MOTION';
+      }
+
+
+      // ============================================================
+      // MODULE 4: Delivery Stack variants (Docker / K8s / Jenkins / Argo CD / Prometheus / Grafana)
+      // Config strings mirror github.com/the-jodingo/infra-platform-project; telemetry is simulated.
+      // ============================================================
+      (function initDeliveryStack() {
+        const root = document.getElementById('stack');
+        if (!root) return;
+        const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const ACCENTS = { docker: '#1D63ED', k8s: '#326CE5', jenkins: '#D24939', argocd: '#EF7B4D', prometheus: '#E6522C', grafana: '#F46800' };
+        const ORDER = ['docker', 'k8s', 'jenkins', 'argocd', 'prometheus', 'grafana'];
+        const timers = new Set();
+        const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
+        const speed = prefersReducedMotion ? 0.25 : 1;
+        let active = 'docker';
+
+        // ---------- tabs ----------
+        const tabs = [...root.querySelectorAll('.stack-tab')];
+        const flowBtns = [...root.querySelectorAll('[data-flow]')];
+        function tintCore(hex) {
+          try {
+            if (productScene && productScene.emberCoreMat) {
+              const col = new THREE.Color(hex);
+              productScene.emberCoreMat.color.copy(col);
+              productScene.emberCoreMat.emissive.copy(col);
+              if (productScene.coreLight) productScene.coreLight.color.copy(col);
+            }
+          } catch (e) {}
+        }
+        let coreTinted = false;
+        function selectStack(key, focus) {
+          active = key;
+          root.style.setProperty('--accent', ACCENTS[key]);
+          tabs.forEach(t => {
+            const on = t.dataset.stack === key;
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            if (on && focus) t.focus();
+          });
+          ORDER.forEach(k => { document.getElementById('panel-' + k).hidden = k !== key; });
+          flowBtns.forEach(b => b.classList.toggle('is-on', b.dataset.flow === key));
+          if (coreTinted) tintCore(ACCENTS[key]);
+          if (key === 'grafana') drawGrafana();
+          if (key === 'prometheus') renderProm();
+        }
+        tabs.forEach((t, i) => {
+          t.addEventListener('click', () => selectStack(t.dataset.stack));
+          t.addEventListener('keydown', (e) => {
+            let n = null;
+            if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+            if (e.key === 'Home') n = 0;
+            if (e.key === 'End') n = tabs.length - 1;
+            if (n !== null) { e.preventDefault(); selectStack(tabs[n].dataset.stack, true); }
+          });
+        });
+        flowBtns.forEach(b => b.addEventListener('click', () => selectStack(b.dataset.flow)));
+
+        // Recolour the 3D core while the stack section is on screen; restore ember after.
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+              coreTinted = en.isIntersecting;
+              tintCore(coreTinted ? ACCENTS[active] : '#FF6A1A');
+              if (productScene && productScene.emberCoreMat && !coreTinted) productScene.emberCoreMat.emissive.set('#FF5A0A');
+            });
+          }, { threshold: 0.25 }).observe(root);
+        }
+
+        // ---------- 01 Docker ----------
+        const LAYERS = [
+          { ins: 'FROM', arg: 'python:3.12-slim', note: 'Slim Debian base. No compiler toolchain, no pip installs: the service uses only the standard library.' },
+          { ins: 'ENV', arg: 'PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8080', note: 'No .pyc files written into the read-only layer; logs flush straight to stdout for kubectl logs.' },
+          { ins: 'RUN', arg: 'apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*', note: 'Pulls Debian security fixes released after the base image was built, so the Trivy gate stays green between upstream rebuilds.' },
+          { ins: 'RUN', arg: 'groupadd --gid 10001 app && useradd --uid 10001 …', note: 'Numeric UID so the Pod securityContext can enforce runAsNonRoot without guessing names.' },
+          { ins: 'COPY', arg: 'app/sample-app/main.py .', note: 'One file. Small attack surface and a fast rebuild when only the app changes.' },
+          { ins: 'USER', arg: '10001', note: 'Everything after this point, including the running process, is unprivileged.' },
+          { ins: 'HEALTHCHECK', arg: '--interval=30s CMD python -c "urlopen(/health)"', note: 'Docker and compose know when the container is actually serving, not just running.' },
+          { ins: 'CMD', arg: '["python", "main.py"]', note: 'Exec form: python is PID 1 and receives SIGTERM directly for graceful shutdown.' },
+        ];
+        const VARIANTS = {
+          local: '$ docker compose up --build\n  → app:8080 · prometheus:9090 · grafana:3000',
+          kind: '$ docker build -t infra-platform:kind .\n$ kind load docker-image infra-platform:kind --name infra-platform\n$ helm upgrade --install infra-platform deploy/helm/infra-platform -f values-kind.yaml',
+          ecr: '$ docker build -t "infra-platform:$IMAGE_TAG" .\n$ trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed infra-platform:$IMAGE_TAG\n$ docker push "$ECR_REPOSITORY:$IMAGE_TAG"',
+        };
+        const layersEl = document.getElementById('docker-layers');
+        layersEl.innerHTML = LAYERS.map((l, i) => `<div class="layer${i === 2 ? ' is-on' : ''}" data-layer="${i}" tabindex="0" role="button"><span class="ln">${String(i + 1).padStart(2, '0')}</span><span class="truncate"><span class="c-acc">${l.ins}</span> ${esc(l.arg)}</span><span class="c-muted text-[10px]">${['base', 'meta', 'layer', 'layer', 'layer', 'meta', 'meta', 'meta'][i]}</span></div>`).join('');
+        const noteEl = document.getElementById('docker-layer-note');
+        function pickLayer(i) {
+          layersEl.querySelectorAll('.layer').forEach(el => el.classList.toggle('is-on', Number(el.dataset.layer) === i));
+          noteEl.innerHTML = `<span class="c-acc">${LAYERS[i].ins}</span> — ${esc(LAYERS[i].note)}`;
+        }
+        layersEl.addEventListener('click', e => { const el = e.target.closest('.layer'); if (el) pickLayer(Number(el.dataset.layer)); });
+        layersEl.addEventListener('keydown', e => { const el = e.target.closest('.layer'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickLayer(Number(el.dataset.layer)); } });
+        pickLayer(2);
+        document.getElementById('docker-checks').textContent = '✓ non-root ✓ healthcheck ✓ trivy gate';
+        const vEls = document.querySelectorAll('#docker-variants [data-variant]');
+        const vCmd = document.getElementById('docker-variant-cmd');
+        function pickVariant(v) {
+          vEls.forEach(b => b.classList.toggle('is-on', b.dataset.variant === v));
+          vCmd.innerHTML = esc(VARIANTS[v]).replace(/^\$/gm, '<span class="c-acc">$</span>');
+        }
+        vEls.forEach(b => b.addEventListener('click', () => pickVariant(b.dataset.variant)));
+        pickVariant('local');
+
+        // ---------- 02 Kubernetes ----------
+        const k8s = { env: 'kind', replicas: 2, load: 35, draining: false };
+        const podsEl = document.getElementById('k8s-pods');
+        const evEl = document.getElementById('k8s-events');
+        const podIds = ['7c9d4-x2kfp', '7c9d4-m8qzt', '7c9d4-r4wnb', '7c9d4-h6tjc', '7c9d4-p9lsv', '7c9d4-d3fga'];
+        function renderPods(pending = -1, term = -1) {
+          podsEl.innerHTML = podIds.map((id, i) => {
+            let cls = 'pod', label = '—';
+            if (i === term) { cls += ' term'; label = 'Terminating'; }
+            else if (i === pending) { cls += ' pending'; label = 'Pending'; }
+            else if (i < k8s.replicas) { cls += ' on'; label = 'Running'; }
+            return `<div class="${cls}"><span>${i < k8s.replicas || i === pending || i === term ? id : 'slot ' + (i + 1)}</span><span style="font-size:9px;opacity:.75">${label}</span></div>`;
+          }).join('');
+          document.getElementById('k8s-replicas').textContent = k8s.replicas;
+        }
+        function k8sEvent(msg) {
+          const ts = new Date().toLocaleTimeString([], { hour12: false });
+          evEl.innerHTML = `<div><span class="c-muted">${ts}</span> ${msg}</div>` + evEl.innerHTML.split('</div>').slice(0, 2).join('</div>') + (evEl.innerHTML ? '</div>' : '');
+        }
+        let hpaTimer = null;
+        function reconcileHpa() {
+          // desired = ceil(current * currentUtil / targetUtil), clamped to [min, max]
+          const desired = Math.max(2, Math.min(6, Math.ceil(k8s.replicas * k8s.load / 60)));
+          if (desired === k8s.replicas || k8s.draining) return;
+          const prev = k8s.replicas;
+          if (desired > prev) {
+            renderPods(prev);
+            later(() => { k8s.replicas = prev + 1; renderPods(); k8sEvent(`<span class="c-acc">SuccessfulRescale</span> New size: ${k8s.replicas}; reason: cpu resource utilization above target`); k8s.load = Math.max(5, Math.round(k8s.load * prev / k8s.replicas)); syncLoadUi(); scheduleHpa(); }, 700 * speed);
+          } else {
+            renderPods(-1, prev - 1);
+            later(() => { k8s.replicas = prev - 1; renderPods(); k8sEvent(`<span class="c-acc">SuccessfulRescale</span> New size: ${k8s.replicas}; reason: all metrics below target`); k8s.load = Math.min(100, Math.round(k8s.load * prev / k8s.replicas)); syncLoadUi(); scheduleHpa(); }, 900 * speed);
+          }
+        }
+        function scheduleHpa() { clearTimeout(hpaTimer); hpaTimer = setTimeout(reconcileHpa, 900 * speed); }
+        const loadEl = document.getElementById('k8s-load');
+        function syncLoadUi() {
+          loadEl.value = k8s.load;
+          document.getElementById('k8s-load-val').textContent = k8s.load;
+          document.getElementById('k8s-targets').textContent = `${k8s.load}%/60%`;
+        }
+        loadEl.addEventListener('input', () => { k8s.load = Number(loadEl.value); syncLoadUi(); scheduleHpa(); });
+        document.querySelectorAll('#k8s-env button').forEach(b => b.addEventListener('click', () => {
+          k8s.env = b.dataset.env;
+          document.querySelectorAll('#k8s-env button').forEach(x => x.classList.toggle('is-on', x === b));
+          k8sEvent(k8s.env === 'eks'
+            ? 'helm upgrade -f values.yaml -f <span class="c-acc">values-eks.yaml</span> · image from ECR · ServiceMonitor + PrometheusRule on'
+            : 'helm upgrade -f values.yaml -f <span class="c-acc">values-kind.yaml</span> · NodePort · local image via kind load');
+        }));
+        document.getElementById('k8s-evict').addEventListener('click', () => {
+          if (k8s.draining) return;
+          k8s.draining = true;
+          const n = k8s.replicas;
+          k8sEvent(`kubectl drain node-a · evicting ${n} pod(s) · PDB minAvailable=1 allows ${Math.max(0, n - 1)} disruption(s)`);
+          renderPods(-1, 0);
+          later(() => { renderPods(0, -1); k8sEvent('preStop sleep 10s done → SIGTERM → in-flight requests finished; replacement Pending on node-b'); }, 1100 * speed);
+          later(() => { renderPods(); k8s.draining = false; k8sEvent(`<span class="c-ok">Ready</span> ${n}/${n} available · zero dropped requests (Service endpoints removed before SIGTERM)`); }, 2300 * speed);
+        });
+        renderPods();
+        k8sEvent('deployment "infra-platform" successfully rolled out');
+
+        // ---------- 03 Jenkins ----------
+        const STAGES = [
+          { name: 'Lint and test', log: ['python3 -m venv .venv', 'flake8 app/ tests/ --max-line-length=120', 'python -m pytest -v --junitxml=test-results.xml', '<span class="c-ok">all tests passed</span> · JUnit report recorded'] },
+          { name: 'Terraform checks', log: ['terraform -chdir=infrastructure fmt -check -recursive', 'terraform -chdir=infrastructure validate', 'checkov -d infrastructure --framework terraform --compact', '<span class="c-ok">Passed checks</span> · 0 failed'] },
+          { name: 'Build image', log: ['docker build -t "infra-platform:$IMAGE_TAG" .', '=> exporting layers', 'naming to docker.io/library/infra-platform:$IMAGE_TAG'] },
+          { name: 'Trivy scan', log: ['trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed infra-platform:$IMAGE_TAG'] },
+          { name: 'Push to ECR', release: true, log: ['aws ecr get-login-password | docker login --password-stdin $REGISTRY', 'docker push "$ECR_REPOSITORY:$IMAGE_TAG"', '<span class="c-ok">pushed</span> digest: sha256:…'] },
+          { name: 'Update GitOps manifest', release: true, log: ['sed -i "s|tag: .*|tag: \\"$IMAGE_TAG\\"|" values-eks.yaml', 'git commit -m "Release infra-platform $IMAGE_TAG"', 'git push origin HEAD:master', 'Released. Argo CD syncs within ~3 minutes.'] },
+        ];
+        const stEl = document.getElementById('jk-stages');
+        const logEl = document.getElementById('jk-log');
+        const runBtn = document.getElementById('jk-run');
+        let build = 41, running = false;
+        function renderStages(states) {
+          stEl.innerHTML = STAGES.map((s, i) => `<div class="stage ${states[i] || ''}"><span class="sn">${esc(s.name)}</span><span class="ss">${({ running: 'running…', ok: 'success', fail: 'failed', skip: 'skipped' })[states[i]] || 'queued'}</span></div>`).join('');
+        }
+        function log(line) { logEl.innerHTML += line + '\n'; logEl.scrollTop = logEl.scrollHeight; }
+        renderStages([]);
+        logEl.innerHTML = '<span class="c-muted">Started by user the-jodingo · press “Build with Parameters”</span>\n';
+        runBtn.addEventListener('click', () => {
+          if (running) return;
+          running = true; runBtn.disabled = true; build++;
+          const release = document.getElementById('jk-release').checked;
+          const cve = document.getElementById('jk-cve').checked;
+          const sha = Math.random().toString(16).slice(2, 9);
+          const tag = `${build}-${sha}`;
+          document.getElementById('jk-build').textContent = '#' + build;
+          const states = [];
+          logEl.innerHTML = `<span class="c-muted">[Pipeline] Started · RELEASE=${release} · IMAGE_TAG=${tag}</span>\n`;
+          renderStages(states);
+          let i = 0;
+          const step = () => {
+            if (i >= STAGES.length) return finish(true);
+            const s = STAGES[i];
+            if (s.release && !release) { states[i] = 'skip'; renderStages(states); log(`<span class="c-muted">[Pipeline] Stage "${s.name}" skipped due to when conditional</span>`); i++; return later(step, 250 * speed); }
+            states[i] = 'running'; renderStages(states);
+            log(`<span class="c-acc">[Pipeline] { (${s.name})</span>`);
+            let j = 0;
+            const lines = s.log.map(l => l.replace(/\$IMAGE_TAG/g, tag));
+            if (i === 3) lines.push(cve ? '<span class="c-bad">openssl (libssl3) CVE-SIM-0001 (simulated) CRITICAL · fixed in newer version</span>\n<span class="c-bad">Total: 1 (HIGH: 0, CRITICAL: 1) → exit code 1</span>' : '<span class="c-ok">Total: 0 (HIGH: 0, CRITICAL: 0)</span>');
+            const tick = () => {
+              if (j < lines.length) { log('+ ' + lines[j++]); return later(tick, 260 * speed); }
+              if (i === 3 && cve) { states[i] = 'fail'; renderStages(states); for (let k = i + 1; k < STAGES.length; k++) states[k] = 'skip'; renderStages(states); return finish(false); }
+              states[i] = 'ok'; renderStages(states); i++; later(step, 200 * speed);
+            };
+            later(tick, 200 * speed);
+          };
+          const finish = (ok) => {
+            log(ok ? `<span class="c-ok">Finished: SUCCESS</span>${release ? ' · new tag committed → see Argo CD tab' : ''}` : '<span class="c-bad">Finished: FAILURE</span> · nothing pushed, cluster untouched');
+            running = false; runBtn.disabled = false;
+            if (ok && release) { argo.pendingTag = tag; }
+          };
+          step();
+        });
+        renderStages([]);
+
+        // ---------- 04 Argo CD ----------
+        const argo = { tag: '41-9f3c2ab', pendingTag: null, busy: false, replicas: 2 };
+        const treeEl = document.getElementById('argo-tree');
+        const msgEl = document.getElementById('argo-msg');
+        function node(kind, name, hs) { return `<div class="tnode"><span class="hs ${hs || ''}"></span><span class="kind">${kind}</span><span class="nm">${esc(name)}</span></div>`; }
+        function renderTree(st = {}) {
+          const rsName = 'infra-platform-' + (st.rs || '7c9d4');
+          const pods = Array.from({ length: st.pods ?? argo.replicas }, (_, i) => node('Pod', `${rsName}-${podIds[i].split('-')[1]}`, st.podHs || ''));
+          treeEl.innerHTML = node('Application', 'infra-platform', st.app || '') +
+            `<div class="tchildren">${node('Deployment', 'infra-platform · ' + (st.img || argo.tag), st.dep || '')}
+              <div class="tchildren">${node('ReplicaSet', rsName, st.dep || '')}<div class="tchildren">${pods.join('')}</div></div>
+              ${node('Service', 'infra-platform:80')}${node('HPA', 'infra-platform 2–6')}${node('PDB', 'minAvailable 1')}
+              ${node('ServiceMonitor', 'infra-platform')}${node('PrometheusRule', 'infra-platform (3 alerts)')}</div>`;
+        }
+        function setStatus(sync, health) {
+          const s = document.getElementById('argo-sync'), h = document.getElementById('argo-health');
+          s.textContent = sync; s.className = 'mt-0.5 ' + (sync === 'Synced' ? 'c-ok' : 'c-warn');
+          h.textContent = health; h.className = 'mt-0.5 ' + (health === 'Healthy' ? 'c-ok' : health === 'Degraded' ? 'c-bad' : 'c-warn');
+        }
+        renderTree();
+        msgEl.innerHTML = '<span class="c-muted">Auto-sync enabled · prune · selfHeal · polling master</span>';
+        document.getElementById('argo-commit').addEventListener('click', () => {
+          if (argo.busy) return;
+          argo.busy = true;
+          const next = argo.pendingTag || `${Number(argo.tag.split('-')[0]) + 1}-${Math.random().toString(16).slice(2, 9)}`;
+          argo.pendingTag = null;
+          setStatus('OutOfSync', 'Healthy');
+          renderTree({ dep: 'oos', app: 'oos' });
+          msgEl.innerHTML = `Git: values-eks.yaml tag <span class="c-muted">${argo.tag}</span> → <span class="c-acc">${next}</span> · diff detected`;
+          later(() => { setStatus('Syncing', 'Progressing'); renderTree({ dep: 'prog', app: 'prog', img: next, rs: 'b51e8', pods: 1, podHs: 'prog' }); msgEl.innerHTML = 'helm template → kubectl apply · RollingUpdate maxUnavailable 0 · new ReplicaSet'; }, 1100 * speed);
+          later(() => { renderTree({ dep: 'prog', app: 'prog', img: next, rs: 'b51e8', pods: 2, podHs: '' }); msgEl.innerHTML = 'readinessProbe /ready OK on new pods · old ReplicaSet scaled to 0'; }, 2300 * speed);
+          later(() => { argo.tag = next; document.getElementById('argo-tag').textContent = next; setStatus('Synced', 'Healthy'); renderTree({ rs: 'b51e8' }); msgEl.innerHTML = `<span class="c-ok">Sync OK</span> · revision ${Math.random().toString(16).slice(2, 9)} · ${next} live on EKS`; argo.busy = false; }, 3400 * speed);
+        });
+        document.getElementById('argo-drift').addEventListener('click', () => {
+          if (argo.busy) return;
+          argo.busy = true;
+          renderTree({ pods: 1, dep: 'oos', app: 'oos', rs: 'b51e8' });
+          setStatus('OutOfSync', 'Healthy');
+          msgEl.innerHTML = '<span class="c-warn">Live state differs from Git:</span> spec.replicas 1 ≠ desired';
+          later(() => { setStatus('Syncing', 'Progressing'); msgEl.innerHTML = 'selfHeal: re-applying manifest from Git…'; renderTree({ pods: 2, podHs: 'prog', dep: 'prog', app: 'prog', rs: 'b51e8' }); }, 1300 * speed);
+          later(() => { setStatus('Synced', 'Healthy'); renderTree({ rs: 'b51e8' }); msgEl.innerHTML = '<span class="c-ok">Drift reverted.</span> To change replicas, change Git.'; argo.busy = false; }, 2600 * speed);
+        });
+        const ARGO_YAML = `<span class="k">apiVersion</span>: argoproj.io/v1alpha1
+<span class="k">kind</span>: Application
+<span class="k">metadata</span>:
+  <span class="k">name</span>: infra-platform
+  <span class="k">namespace</span>: argocd
+<span class="k">spec</span>:
+  <span class="k">project</span>: default
+  <span class="k">source</span>:
+    <span class="k">repoURL</span>: <span class="s">https://github.com/the-jodingo/infra-platform-project.git</span>
+    <span class="k">targetRevision</span>: master
+    <span class="k">path</span>: deploy/helm/infra-platform
+    <span class="k">helm</span>:
+      <span class="k">releaseName</span>: infra-platform
+      <span class="k">valueFiles</span>:
+        - values.yaml
+        - values-eks.yaml
+  <span class="k">destination</span>:
+    <span class="k">server</span>: https://kubernetes.default.svc
+    <span class="k">namespace</span>: infra-platform
+  <span class="k">syncPolicy</span>:
+    <span class="k">automated</span>:
+      <span class="k">prune</span>: true
+      <span class="k">selfHeal</span>: true
+    <span class="k">syncOptions</span>:
+      - CreateNamespace=true`;
+        const codeEl = document.getElementById('argo-code');
+        codeEl.innerHTML = ARGO_YAML;
+        document.getElementById('argo-yaml').addEventListener('click', (e) => {
+          const hidden = codeEl.classList.toggle('hidden');
+          e.currentTarget.textContent = hidden ? 'View YAML' : 'Hide YAML';
+        });
+
+        // ---------- shared simulated telemetry ----------
+        const N = 60;
+        let fault = 'none';
+        const series = { rps: { '/': [], '/health': [], '/ready': [], '/metrics': [] }, err: [], p95: [], status: { '200': [], '500': [], '404': [] }, up: [] };
+        let t = 0;
+        function sample() {
+          t++;
+          const wave = 1 + 0.25 * Math.sin(t / 7) + (Math.random() - 0.5) * 0.18;
+          const down = fault === 'down';
+          const base = down ? 0 : 1;
+          const r = { '/': 14 * wave * base, '/health': 2 * base, '/ready': 2 * base, '/metrics': 0.1 * base };
+          Object.keys(r).forEach(k => series.rps[k].push(+r[k].toFixed(2)));
+          const total = Object.values(r).reduce((a, b) => a + b, 0);
+          const errRatio = down ? 0 : fault === 'errors' ? 0.11 + Math.random() * 0.06 : 0.003 + Math.random() * 0.006;
+          series.err.push(+errRatio.toFixed(4));
+          series.p95.push(down ? 0 : +((fault === 'latency' ? 0.72 : 0.045) * (1 + (Math.random() - 0.5) * 0.35)).toFixed(3));
+          series.status['500'].push(+(total * errRatio).toFixed(2));
+          series.status['404'].push(+(total * 0.01).toFixed(2));
+          series.status['200'].push(+(total * (1 - errRatio - 0.01)).toFixed(2));
+          series.up.push(down ? 0 : 1);
+          const trim = (a) => { while (a.length > N) a.shift(); };
+          Object.values(series.rps).forEach(trim); Object.values(series.status).forEach(trim);
+          trim(series.err); trim(series.p95); trim(series.up);
+        }
+        for (let i = 0; i < N; i++) sample();
+
+        function pathFor(data, w, h, max) {
+          const m = max || Math.max(1e-9, ...data);
+          return data.map((v, i) => `${i ? 'L' : 'M'}${(i / (N - 1) * w).toFixed(1)},${(h - 3 - (v / m) * (h - 8)).toFixed(1)}`).join(' ');
+        }
+
+        // ---------- 05 Prometheus ----------
+        const alertState = { InfraPlatformDown: { s: 'inactive', since: 0 }, InfraPlatformHighErrorRate: { s: 'inactive', since: 0 }, InfraPlatformSlowResponses: { s: 'inactive', since: 0 } };
+        const ALERTS = [
+          { name: 'InfraPlatformDown', expr: 'up{job="infra-platform"} == 0', for: '1m', sev: 'critical', hit: () => series.up.at(-1) === 0, ticks: 2 },
+          { name: 'InfraPlatformHighErrorRate', expr: '5xx / total [5m] > 0.05', for: '5m', sev: 'warning', hit: () => series.err.at(-1) > 0.05, ticks: 4 },
+          { name: 'InfraPlatformSlowResponses', expr: 'histogram_quantile(0.95, …) > 0.5', for: '10m', sev: 'warning', hit: () => series.p95.at(-1) > 0.5, ticks: 6 },
+        ];
+        const QUERIES = [
+          { q: 'up{job="infra-platform"}', get: () => series.up, fmt: v => String(v), max: 1.2 },
+          { q: 'sum(rate(http_requests_total{job="infra-platform"}[1m]))', get: () => series.rps['/'].map((v, i) => v + series.rps['/health'][i] + series.rps['/ready'][i] + series.rps['/metrics'][i]), fmt: v => v.toFixed(2) + ' req/s' },
+          { q: 'sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m]))', get: () => series.err, fmt: v => (v * 100).toFixed(2) + '%' },
+          { q: 'histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))', get: () => series.p95, fmt: v => (v * 1000).toFixed(0) + ' ms' },
+        ];
+        const qSel = document.getElementById('prom-query');
+        qSel.innerHTML = QUERIES.map((q, i) => `<option value="${i}">${esc(q.q)}</option>`).join('');
+        qSel.value = '2';
+        qSel.addEventListener('change', renderProm);
+        function stepAlerts() {
+          ALERTS.forEach(a => {
+            const st = alertState[a.name];
+            if (a.hit()) { if (st.s === 'inactive') { st.s = 'pending'; st.since = 0; } else if (st.s === 'pending' && ++st.since >= a.ticks) st.s = 'firing'; }
+            else st.s = 'inactive';
+          });
+        }
+        function renderProm() {
+          const color = { inactive: '#7BD88F', pending: '#FFC857', firing: '#FF6B5A' };
+          document.getElementById('prom-alerts').innerHTML = ALERTS.map(a => {
+            const s = alertState[a.name].s;
+            return `<tr><td class="text-[#F4F4F2]">${a.name}<div class="c-muted text-[9.5px]">severity=${a.sev}</div></td><td class="c-muted">${esc(a.expr)}</td><td>${a.for}</td><td><span class="state-pill" style="color:${color[s]}">${s}</span></td></tr>`;
+          }).join('');
+          const q = QUERIES[Number(qSel.value)];
+          const data = q.get();
+          document.getElementById('prom-value').textContent = q.fmt(data.at(-1));
+          const up = series.up.at(-1);
+          document.getElementById('prom-target').innerHTML = `target app:8080/metrics · <span class="${up ? 'c-ok' : 'c-bad'}">${up ? 'UP' : 'DOWN'}</span> · scrape 10s`;
+          const acc = getComputedStyle(root).getPropertyValue('--accent').trim() || '#E6522C';
+          document.getElementById('prom-spark').innerHTML = `<path d="${pathFor(data, 300, 70, q.max)}" fill="none" stroke="${acc}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
+        }
+        document.querySelectorAll('#prom-fault button').forEach(b => b.addEventListener('click', () => {
+          fault = b.dataset.fault;
+          document.querySelectorAll('#prom-fault button').forEach(x => x.classList.toggle('is-on', x === b));
+          showToast(fault === 'none' ? 'Fault cleared' : `Injected: ${b.textContent}`);
+        }));
+
+        // ---------- 06 Grafana ----------
+        const COLORS = ['#73BF69', '#F2CC0C', '#5794F2', '#FF780A', '#B877D9'];
+        const PANELS = [
+          { title: 'Requests per second by path', unit: 'req/s', get: () => series.rps, multi: true },
+          { title: 'Error ratio (5xx)', unit: '%', get: () => ({ ratio: series.err }), fmt: v => (v * 100).toFixed(2) + '%', thr: 0.05 },
+          { title: 'p95 latency', unit: 's', get: () => ({ p95: series.p95 }), fmt: v => (v * 1000).toFixed(0) + ' ms', thr: 0.5 },
+          { title: 'Responses by status', unit: 'req/s', get: () => series.status, multi: true, colors: ['#73BF69', '#F2495C', '#F2CC0C'] },
+        ];
+        let grafRange = 15, grafPaused = false;
+        function drawGrafana() {
+          const grid = document.getElementById('graf-grid');
+          const take = grafRange === 15 ? 30 : N;
+          grid.innerHTML = PANELS.map(p => {
+            const sets = Object.entries(p.get()).map(([k, arr]) => [k, arr.slice(-take)]);
+            const max = Math.max(1e-9, p.thr ? p.thr * 1.6 : 0, ...sets.flatMap(([, a]) => a));
+            const w = 300, h = 74;
+            const pf = (a) => a.map((v, i) => `${i ? 'L' : 'M'}${(i / (a.length - 1) * w).toFixed(1)},${(h - 3 - (v / max) * (h - 8)).toFixed(1)}`).join(' ');
+            const last = sets[0][1].at(-1);
+            const big = p.fmt ? p.fmt(last) : sets.reduce((s, [, a]) => s + a.at(-1), 0).toFixed(1) + ' ' + p.unit;
+            const bad = p.thr && last > p.thr;
+            const thrLine = p.thr ? `<line x1="0" x2="${w}" y1="${(h - 3 - (p.thr / max) * (h - 8)).toFixed(1)}" y2="${(h - 3 - (p.thr / max) * (h - 8)).toFixed(1)}" stroke="#F2495C" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/>` : '';
+            const paths = sets.map(([, a], i) => `<path d="${pf(a)} L${w},${h} L0,${h} Z" fill="${(p.colors || COLORS)[i]}" opacity="0.08"/><path d="${pf(a)}" fill="none" stroke="${(p.colors || COLORS)[i]}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join('');
+            return `<div class="g-panel"><div class="gt"><span>${p.title}</span><span class="c-muted">${grafRange}m</span></div>
+              <div class="gv" style="color:${bad ? '#F2495C' : '#F4F4F2'}">${big}</div>
+              <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${thrLine}${paths}</svg>
+              <div class="g-legend">${sets.map(([k], i) => `<span><i style="background:${(p.colors || COLORS)[i]}"></i>${esc(k)}</span>`).join('')}</div></div>`;
+          }).join('');
+        }
+        document.querySelectorAll('#graf-range button').forEach(b => b.addEventListener('click', () => {
+          grafRange = Number(b.dataset.range);
+          document.querySelectorAll('#graf-range button').forEach(x => x.classList.toggle('is-on', x === b));
+          drawGrafana();
+        }));
+        document.getElementById('graf-pause').addEventListener('click', (e) => { grafPaused = !grafPaused; e.currentTarget.textContent = grafPaused ? '▶' : '❚❚'; });
+
+        // live loop: only does work while the section is visible
+        let visible = false;
+        if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { visible = en.isIntersecting; }), { threshold: 0.05 }).observe(root);
+        else visible = true;
+        setInterval(() => {
+          if (!visible || document.hidden) return;
+          sample(); stepAlerts();
+          if (active === 'prometheus') renderProm();
+          if (active === 'grafana' && !grafPaused) drawGrafana();
+        }, prefersReducedMotion ? 4000 : 1500);
+
+        // ---------- guided tour ----------
+        const tourBtn = document.getElementById('btn-stack-tour');
+        const tourLabel = document.getElementById('stack-tour-label');
+        let touring = false, tourTimers = [];
+        function stopTour() { tourTimers.forEach(clearTimeout); tourTimers = []; touring = false; tourLabel.textContent = 'Play release tour'; }
+        tourBtn.addEventListener('click', () => {
+          if (touring) return stopTour();
+          touring = true; tourLabel.textContent = 'Stop tour';
+          document.getElementById('jk-release').checked = true;
+          document.getElementById('jk-cve').checked = false;
+          const seq = [
+            [0, () => { selectStack('jenkins'); runBtn.click(); }],
+            [6500, () => selectStack('docker')],
+            [9500, () => { selectStack('argocd'); document.getElementById('argo-commit').click(); }],
+            [14000, () => { selectStack('k8s'); k8s.load = 92; syncLoadUi(); scheduleHpa(); }],
+            [19000, () => { selectStack('prometheus'); document.querySelector('#prom-fault [data-fault="errors"]').click(); }],
+            [25000, () => { selectStack('grafana'); }],
+            [31000, () => { document.querySelector('#prom-fault [data-fault="none"]').click(); k8s.load = 30; syncLoadUi(); scheduleHpa(); stopTour(); }],
+          ];
+          tourTimers = seq.map(([ms, fn]) => setTimeout(fn, ms * (prefersReducedMotion ? 0.6 : 1)));
+        });
+
+        selectStack('docker');
+      })();
+
+      // Lenis smooth scroll
+      let lenis = null;
+      if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
+        try {
+          lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+          function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+          requestAnimationFrame(raf);
+        } catch (e) { lenis = null; }
+      }
+
+      const sectionIds = ['overview', 'experience', 'projects', 'stack', 'skills'];
+      const navLinks = document.querySelectorAll('.nav-link[data-section]');
+      const hudBtns = document.querySelectorAll('.hud-btn[data-angle]');
+      const progressBar = document.getElementById('scroll-progress');
+      const scrollPctEl = document.getElementById('scroll-pct');
+      const navbar = document.getElementById('navbar');
+
+      function onScroll() {
+        const dh = document.documentElement.scrollHeight - window.innerHeight;
+        const p = dh > 0 ? Math.max(0, Math.min(1, window.scrollY / dh)) : 0;
+        productScene.applyMilestone(p, prefersReducedMotion);
+        if (progressBar) progressBar.style.width = `${(p * 100).toFixed(2)}%`;
+        if (scrollPctEl) scrollPctEl.textContent = `${String(Math.round(p * 100)).padStart(2, '0')}%`;
+        if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 24);
+
+        let idx = 0;
+        const triggerY = window.scrollY + window.innerHeight * 0.42;
+        sectionIds.forEach((id, i) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= triggerY) idx = i;
+        });
+        const activeId = sectionIds[idx];
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('data-section') === activeId));
+        hudBtns.forEach(b => b.classList.toggle('active', Number(b.getAttribute('data-angle')) === idx));
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      if (lenis) lenis.on('scroll', onScroll);
+      onScroll();
+
+      function scrollToTarget(sel) {
+        const target = document.querySelector(sel);
+        if (!target) return;
+        if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.0 });
+        else target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const href = a.getAttribute('href');
+          if (href && href.length > 1) {
+            e.preventDefault();
+            scrollToTarget(href);
+            const mm = document.getElementById('mobile-menu');
+            if (mm && !mm.classList.contains('hidden')) toggleMobileMenu();
+          }
+        });
+      });
+
+      document.getElementById('btn-jump-projects').addEventListener('click', () => scrollToTarget('#projects'));
+      hudBtns.forEach(b => b.addEventListener('click', () => scrollToTarget('#' + sectionIds[Number(b.getAttribute('data-angle'))])));
+
+      // Exploded Core
+      const explodeBtn = document.getElementById('btn-toggle-explode');
+      const explodeLabel = document.getElementById('explode-btn-label');
+      const hudExplodeBtn = document.getElementById('hud-explode-btn');
+      function handleExplode() {
+        const open = productScene.toggleExplode();
+        explodeBtn.setAttribute('aria-pressed', String(open));
+        explodeBtn.classList.toggle('is-active', open);
+        hudExplodeBtn.classList.toggle('active', open);
+        explodeLabel.textContent = open ? 'Seal Shell' : 'Exploded Core';
+        showToast(open ? 'Core plates expanded' : 'Chassis sealed');
+      }
+      explodeBtn.addEventListener('click', handleExplode);
+      hudExplodeBtn.addEventListener('click', handleExplode);
+
+      // Mobile menu
+      const mmBtn = document.getElementById('btn-mobile-menu');
+      const mm = document.getElementById('mobile-menu');
+      function toggleMobileMenu() {
+        const hidden = mm.classList.toggle('hidden');
+        mmBtn.setAttribute('aria-expanded', String(!hidden));
+        document.getElementById('icon-menu-open').classList.toggle('hidden', !hidden);
+        document.getElementById('icon-menu-close').classList.toggle('hidden', hidden);
+      }
+      mmBtn.addEventListener('click', toggleMobileMenu);
+
+      // Drawer
+      const drawer = document.getElementById('spec-drawer');
+      const openDrawer = () => { drawer.classList.add('open'); document.body.style.overflow = 'hidden'; };
+      const closeDrawer = () => { drawer.classList.remove('open'); document.body.style.overflow = ''; };
+      ['btn-open-drawer-nav', 'btn-open-drawer-hero', 'btn-open-drawer-footer', 'btn-open-drawer-mobile'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.addEventListener('click', openDrawer);
+      });
+      document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (repoModal.classList.contains('open')) closeRepoModal();
+          else if (drawer.classList.contains('open')) closeDrawer();
+        }
+      });
+
+      // Copy buttons
+      ['btn-copy-email', 'btn-copy-footer-email'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => copyText('tjodingo@gmail.com', 'Copied: tjodingo@gmail.com'));
+      });
+
+      // Custom GLB loader
+      document.getElementById('glb-file-input').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) productScene.loadExternalGLB(f);
+      });
+
+      // Contact form opens mailto draft
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const subject = encodeURIComponent(`Cloud & DevOps Inquiry — ${name}`);
+        const body = encodeURIComponent(`Hi Joash,\n\nI saw your portfolio (the-jodingo) and would love to connect.\n\nReply-to: ${email}\n`);
+        window.open(`mailto:tjodingo@gmail.com?subject=${subject}&body=${body}`, '_blank');
+        closeDrawer();
+        e.target.reset();
+        showToast(`Email draft prepared for ${name}`);
+      });
+
+      // Subtle GSAP hero entrance
+      if (!prefersReducedMotion && typeof gsap !== 'undefined') {
+        try {
+          if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+          gsap.from('.hero-headline', { y: 18, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity' });
+          gsap.from('.hero-copy', { y: 14, opacity: 0, duration: 0.8, delay: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' });
+        } catch (err) {}
+      }
+    })();
+  </script>
+</body>
+</html>
