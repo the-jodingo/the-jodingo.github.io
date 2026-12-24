@@ -1372,7 +1372,7 @@
           desc: 'Automated cost guardrails pairing AWS Budgets with a Python Lambda idle-resource reporter and KMS-encrypted SNS notifications.',
           stack: ['Terraform', 'AWS Budgets', 'Python Lambda', 'KMS', 'SNS'],
           status: 'Public',
-          cmd: 'terraform plan -var-file=guardrails.tfvars',
+          cmd: 'terraform init && terraform plan -out=tfplan',
           url: 'https://github.com/the-jodingo/terraform-aws-cost-guardrails'
         },
         {
